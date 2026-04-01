@@ -421,6 +421,7 @@
   <a href="#interactions">互動動畫</a>
   <a href="#responsive">響應式規格</a>
   <a href="#assets">資產需求清單</a>
+  <a href="#asset-responsibility">素材責任分工表</a>
   <a href="#accessibility">無障礙規範</a>
 </nav>
 
@@ -1218,7 +1219,185 @@
   </section>
 
   <!-- ══════════════════════════════
-       17. 無障礙規範
+       17. 素材責任分工表
+  ══════════════════════════════ -->
+  <section class="section" id="asset-responsibility">
+    <h2 class="section-heading">素材責任分工表</h2>
+    <div class="note-box" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.3);">
+      <span>📋</span>
+      <div>本表說明每個 UI 元素由誰負責實作。<b style="color:#a78bfa;">🎨 美術出圖</b> = 美術設計師需提供圖檔給前端置換；<b style="color:#34d399;">💻 程式碼</b> = 前端工程師用 CSS/HTML 實作，不需要圖檔；<b style="color:#fbbf24;">🔄 混合</b> = 骨架由程式碼做，但需要美術提供圖資套入。</div>
+    </div>
+
+    <!-- 圖例說明 -->
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 28px;">
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:12px;font-weight:700;">🎨 美術出圖</span>需提供圖檔（PNG / SVG / WebP）</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:12px;font-weight:700;">💻 程式碼</span>前端工程師實作，不需圖檔</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:12px;font-weight:700;">🔄 混合</span>程式碼骨架＋美術圖資套入</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="display:inline-block;padding:3px 10px;border-radius:20px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:12px;font-weight:700;">📸 截圖/廠商提供</span>非美術設計，取自真實畫面或廠商</div>
+    </div>
+
+    <!-- ─── 全站通用 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">全站通用元素</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>品牌 Logo</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，橫式（文字版）+ 方形（圖示版）</td><td>白色版 + 彩色版各一，用於頂部導覽列與 Favicon</td></tr>
+          <tr><td><b>全站背景色</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>#0F0020 純色背景</td><td>不需圖檔，CSS background-color 實作</td></tr>
+          <tr><td><b>頂部導覽列</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>半透明毛玻璃效果 backdrop-blur</td><td>樣式由 CSS 實作，Logo 圖檔由美術提供後置換</td></tr>
+          <tr><td><b>底部導航列（外框）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>深色背景 + 毛玻璃</td><td>整體框架程式碼做，5個 Icon 需美術出圖</td></tr>
+          <tr><td><b>底部導航 Icon（5個）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，22×22px，Outline 風格</td><td>首頁/活動/大廳（播放）/排行榜/會員，各需一般態+選取態</td></tr>
+          <tr><td><b>中央金色圓形按鈕</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>56×56px，金色漸層，播放 Icon</td><td>圓形底色程式碼做；Icon 需美術出圖或確認沿用程式碼版</td></tr>
+          <tr><td><b>跑馬燈文字列</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS animation marquee 捲動</td><td>文字內容由後端 API 填入，不需圖檔</td></tr>
+          <tr><td><b>金色主按鈕（.btn-gold）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>CSS 漸層 + 圓角</td><td>基本樣式程式碼完成；若美術有特殊材質（如燙金效果）需提供 background-image 素材</td></tr>
+          <tr><td><b>紫色邊框按鈕（.btn-outline）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS border + 圓角</td><td>全程式碼，不需圖檔</td></tr>
+          <tr><td><b>卡片元件（.card-purple）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>半透明紫色背景 + 邊框</td><td>全程式碼</td></tr>
+          <tr><td><b>Modal 彈窗</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>半透明深色遮罩 + 內容框</td><td>全程式碼，Alpine.js 控制開關</td></tr>
+          <tr><td><b>Favicon / PWA Icon</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>PNG：16/32/192/512px 各一</td><td>從 Logo 衍生，方形構圖</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 首頁 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">1.0 首頁 (index.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>Banner 輪播圖（4張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>750×328px @2x（交付 1500×656px）JPG ≤200KB/張</td><td>輪播邏輯程式碼已完成，美術出圖後替換 src 即可</td></tr>
+          <tr><td><b>輪播控制點（Dots）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS 圓點，active 態金色</td><td>不需圖檔</td></tr>
+          <tr><td><b>快速入口 Icon（4個）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，彩色，24×24px；儲值/活動/排行榜/教學</td><td>現在用文字 Emoji 佔位，美術出圖後置換 img src</td></tr>
+          <tr><td><b>排行榜頭像（佔位）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>32×32px，圓形，預設頭像圖集（5–10款）</td><td>真實資料來自後端；美術需設計一套預設頭像供未上傳頭像用戶使用</td></tr>
+          <tr><td><b>排行榜冠軍標記</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，王冠圖示，約 16px</td><td>第1名頭像上方小王冠</td></tr>
+          <tr><td><b>最新消息列表</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>純文字清單</td><td>內容後端填入，不需圖檔</td></tr>
+          <tr><td><b>登入 Modal（6種方式）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>Modal 框架程式碼；社群登入 Logo 需品牌素材</td><td>LINE / Facebook / Google / Apple 官方 Logo 需使用品牌規範版本（非自行設計）</td></tr>
+          <tr><td><b>H5 大廳 Modal（iframe）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>全螢幕 iframe，1280×720 橫式</td><td>框架程式碼完成；遊戲內容由遊戲廠商 H5 URL 提供</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 新手教學 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">2.0 新手教學 (tutorial.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>遊戲封面圖（6款）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 廠商提供</span></td><td>16:9，400×225px @2x，PNG/JPG</td><td>向遊戲供應商索取官方圖；若廠商未提供，再由美術設計</td></tr>
+          <tr><td><b>APP 特色示意插圖（5張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>建議 200×200px，扁平插圖風格統一</td><td>保留座/聊天室/排行榜/推播通知/安全加密，各一張；風格需統一</td></tr>
+          <tr><td><b>試玩 Modal（iframe）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>全螢幕 iframe 容器</td><td>遊戲內容由廠商 H5 URL 填入，不需美術素材</td></tr>
+          <tr><td><b>iOS 安裝教學截圖（4張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 截圖</span></td><td>真實 iPhone 截圖，375×812px 參考</td><td>APP 完成後截取真實畫面；非美術設計，由 PM/QA 提供</td></tr>
+          <tr><td><b>Android 安裝教學截圖（3張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 截圖</span></td><td>真實 Android 截圖</td><td>同上，APP 完成後截取</td></tr>
+          <tr><td><b>步驟數字標記</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS 圓形數字，紫色背景</td><td>不需圖檔</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 儲值專區 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">3.0 儲值專區 (deposit.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>付款方式 Tab Icon（4種）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，24px；信用卡/ATM/超商/點數卡</td><td>現用文字 Emoji 佔位，美術出圖後置換</td></tr>
+          <tr><td><b>信用卡示意圖</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>插圖或示意圖，非真實卡號</td><td>裝飾用，非必要，可用程式碼替代</td></tr>
+          <tr><td><b>MyCard / GASH / FunPay / iWin Logo</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 廠商提供</span></td><td>各品牌官方 Logo，PNG/SVG</td><td>需向各點數卡廠商取得授權版本，勿自行重繪</td></tr>
+          <tr><td><b>儲值方案卡片（6張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS 卡片，數字 + 標籤</td><td>金額/點數/加贈由後台設定，不需圖檔；選取態金色邊框程式碼做</td></tr>
+          <tr><td><b>「最超值」推薦標籤</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS badge，金色</td><td>不需圖檔</td></tr>
+          <tr><td><b>超商繳費條碼</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>後端 API 回傳，JS 渲染 Barcode</td><td>由金流串接後產生，不需美術素材</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 熱門活動 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">4.0 熱門活動 (events.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>活動封面圖（每個活動）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>750×350px @2x，JPG ≤150KB，需含活動標題文字設計</td><td>每次活動上線前需提供；程式碼框架已完成，換圖即上線</td></tr>
+          <tr><td><b>活動狀態 Badge</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS badge：進行中（綠）/即將開始（黃）/已結束（灰）</td><td>不需圖檔</td></tr>
+          <tr><td><b>活動詳情 Modal</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>Modal 框架程式碼</td><td>活動詳細內容後台填入，Modal 本身不需美術素材</td></tr>
+          <tr><td><b>獎品示意圖（選配）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>活動獎品圖示，60×60px，PNG/SVG</td><td>選配；活動詳情頁若需視覺化獎品則需提供</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 排行榜 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">5.0 排行榜 (leaderboard.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>頒獎台設計（1–3名）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>底座形狀 CSS 做；若需華麗燈光/紋理效果則需美術出圖</td><td>目前原型純 CSS 漸層；如要博弈感強烈的頒獎台背景圖，需美術提供</td></tr>
+          <tr><td><b>玩家頭像（預設圖集）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>56×56px（前3名）/ 40×40px（其他），圓形，預設頭像5–10款</td><td>真實頭像由用戶上傳；預設頭像需美術設計一套</td></tr>
+          <tr><td><b>金/銀/銅牌圖示</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，28×28px，金屬質感</td><td>目前用文字數字佔位，建議美術出有質感的獎牌圖示</td></tr>
+          <tr><td><b>排名數字（4–20名）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS 數字文字</td><td>不需圖檔</td></tr>
+          <tr><td><b>即時更新動畫</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS pulse 動畫 + Alpine.js 計時器</td><td>不需圖檔</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 會員專區 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">6.0 會員專區 (member.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>預設大頭貼</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>80×80px，圓形，預設頭像圖集</td><td>與排行榜共用同一套預設頭像</td></tr>
+          <tr><td><b>VIP 等級徽章（6個）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG 或 PNG，48×48px，視覺漸進：銅→銀→金→鑽石</td><td>顯示於會員頭像旁及 VIP 等級頁；需6個不同視覺層次</td></tr>
+          <tr><td><b>VIP 卡片背景（6種）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>卡片框架程式碼；背景紋理/金屬感由美術提供 background-image</td><td>目前純 CSS 漸層；如需提升質感（金屬光澤/浮雕紋路），美術需出 PNG/WebP 背景</td></tr>
+          <tr><td><b>升級進度條</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS width 百分比動態填色</td><td>不需圖檔</td></tr>
+          <tr><td><b>遊戲紀錄列表</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>純文字表格列表</td><td>資料後端 API 填入，不需美術素材</td></tr>
+          <tr><td><b>「未登入」遮罩背景</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS blur 模糊遮罩</td><td>不需圖檔</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 客服中心 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">7.0 客服中心 (support.html)</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:30%;">元素</th><th style="width:16%;">責任方</th><th style="width:24%;">規格說明</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><b>LINE 客服 QR Code</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 截圖</span></td><td>LINE 官方帳號 QR Code，PNG，200×200px</td><td>由行銷/客服團隊提供，非美術設計</td></tr>
+          <tr><td><b>LINE 品牌 Logo</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(96,165,250,0.1);border:1px solid rgba(96,165,250,0.3);color:#93c5fd;font-size:11px;font-weight:700;">📸 廠商提供</span></td><td>LINE 官方 Logo，SVG/PNG</td><td>使用 LINE 品牌規範版本</td></tr>
+          <tr><td><b>FAQ 手風琴</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>Alpine.js toggle，CSS transition</td><td>完全程式碼，不需圖檔</td></tr>
+          <tr><td><b>防詐騙警示 Banner</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>CSS 警示色框架；可選配警示圖示 SVG</td><td>純文字版程式碼完成；若需加強視覺，可請美術出警告 Icon</td></tr>
+          <tr><td><b>分類 Icon（帳號/儲值/遊戲/安裝）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，20×20px，統一線條風格</td><td>現用 Emoji 佔位，美術出圖後置換</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ─── 工作量整理 ─── -->
+    <h3 class="sub-heading" style="margin-top:32px;">美術工作量摘要</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:8px;">
+      <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.25);border-radius:12px;padding:16px 20px;">
+        <div style="font-size:28px;font-weight:900;color:#c4b5fd;">23</div>
+        <div style="font-size:13px;color:#a78bfa;margin-top:4px;">🎨 美術出圖項目</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">需設計師製作圖檔</div>
+      </div>
+      <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:16px 20px;">
+        <div style="font-size:28px;font-weight:900;color:#6ee7b7;">20</div>
+        <div style="font-size:13px;color:#34d399;margin-top:4px;">💻 程式碼實作項目</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">前端工程師負責，無需圖檔</div>
+      </div>
+      <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:16px 20px;">
+        <div style="font-size:28px;font-weight:900;color:#fcd34d;">7</div>
+        <div style="font-size:13px;color:#fbbf24;margin-top:4px;">🔄 混合項目</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">骨架已完成，視覺層需美術確認</div>
+      </div>
+      <div style="background:rgba(96,165,250,0.06);border:1px solid rgba(96,165,250,0.2);border-radius:12px;padding:16px 20px;">
+        <div style="font-size:28px;font-weight:900;color:#93c5fd;">6</div>
+        <div style="font-size:13px;color:#60a5fa;margin-top:4px;">📸 截圖/廠商提供</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">非美術任務，另行取得</div>
+      </div>
+    </div>
+    <div class="note-box warning" style="margin-top:16px;"><span>⚡</span><div>最高優先順序（阻擋上線）：<b>Logo</b>、<b>Banner 輪播圖×4</b>、<b>底部導航 Icon×5</b>、<b>遊戲封面圖</b>。其他項目可使用 Emoji/色塊佔位先行上線，後續替換。</div></div>
+
+  </section>
+
+  <!-- ══════════════════════════════
+       18. 無障礙規範
   ══════════════════════════════ -->
   <section class="section" id="accessibility">
     <h2 class="section-heading">無障礙規範</h2>
