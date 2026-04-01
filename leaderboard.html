@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>排行榜 — 巨亨 ONLINE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+  <style>
+    .podium-1 { background: linear-gradient(180deg, rgba(245,200,66,0.2) 0%, rgba(245,200,66,0.05) 100%); border: 2px solid rgba(245,200,66,0.5); }
+    .podium-2 { background: linear-gradient(180deg, rgba(192,192,192,0.15) 0%, rgba(192,192,192,0.03) 100%); border: 2px solid rgba(192,192,192,0.35); }
+    .podium-3 { background: linear-gradient(180deg, rgba(205,127,50,0.15) 0%, rgba(205,127,50,0.03) 100%); border: 2px solid rgba(205,127,50,0.35); }
+    .avatar-ring-1 { border: 3px solid var(--color-gold); box-shadow: 0 0 16px rgba(245,200,66,0.5); }
+    .avatar-ring-2 { border: 3px solid #C0C0C0; box-shadow: 0 0 12px rgba(192,192,192,0.4); }
+    .avatar-ring-3 { border: 3px solid #CD7F32; box-shadow: 0 0 12px rgba(205,127,50,0.4); }
+    @keyframes blink-update {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+    }
+    .update-blink { animation: blink-update 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body x-data="{
+  login: loginModal(),
+  lobby: lobbyModal(),
+  isLoggedIn: false,
+  userInfo: { name: '玩家888', vip: 3, balance: 12580 },
+  mainTab: 'total',
+  timer: leaderboardTimer(),
+  boards: {
+    total: [
+      { rank:1,  name:'玩家***旺', score:'NT$2,580,000', game:'百家樂', avatar:'旺', vip:6 },
+      { rank:2,  name:'玩家Lin**', score:'NT$1,980,000', game:'老虎機', avatar:'L',  vip:6 },
+      { rank:3,  name:'玩家陳***', score:'NT$1,450,000', game:'龍虎鬥', avatar:'陳', vip:5 },
+      { rank:4,  name:'玩家王**',  score:'NT$980,000',   game:'百家樂', avatar:'王', vip:5 },
+      { rank:5,  name:'玩家***發', score:'NT$756,000',   game:'老虎機', avatar:'發', vip:5 },
+      { rank:6,  name:'玩家小**',  score:'NT$620,000',   game:'百家樂', avatar:'小', vip:4 },
+      { rank:7,  name:'玩家Sam*',  score:'NT$548,000',   game:'輪盤',   avatar:'S',  vip:4 },
+      { rank:8,  name:'玩家明**',  score:'NT$498,000',   game:'龍虎鬥', avatar:'明', vip:4 },
+      { rank:9,  name:'玩家***龍', score:'NT$445,200',   game:'老虎機', avatar:'龍', vip:3 },
+      { rank:10, name:'玩家JK**',  score:'NT$388,800',   game:'百家樂', avatar:'J',  vip:3 },
+      { rank:11, name:'玩家大**',  score:'NT$320,000',   game:'老虎機', avatar:'大', vip:3 },
+      { rank:12, name:'玩家Chen*', score:'NT$298,500',   game:'輪盤',   avatar:'C',  vip:3 },
+      { rank:13, name:'玩家***寶', score:'NT$265,000',   game:'龍虎鬥', avatar:'寶', vip:3 },
+      { rank:14, name:'玩家Tom**', score:'NT$245,000',   game:'老虎機', avatar:'T',  vip:2 },
+      { rank:15, name:'玩家阿**',  score:'NT$218,800',   game:'百家樂', avatar:'阿', vip:2 },
+      { rank:16, name:'玩家Lee*',  score:'NT$198,000',   game:'老虎機', avatar:'L',  vip:2 },
+      { rank:17, name:'玩家***金', score:'NT$185,600',   game:'龍虎鬥', avatar:'金', vip:2 },
+      { rank:18, name:'玩家Max**', score:'NT$168,000',   game:'老虎機', avatar:'M',  vip:2 },
+      { rank:19, name:'玩家***富', score:'NT$152,400',   game:'百家樂', avatar:'富', vip:1 },
+      { rank:20, name:'玩家Hsu**', score:'NT$138,000',   game:'老虎機', avatar:'H',  vip:1 }
+    ],
+    rate: [
+      { rank:1,  name:'玩家***發', score:'8,888x', game:'老虎機', avatar:'發', vip:4 },
+      { rank:2,  name:'玩家Lin**', score:'5,120x', game:'幸運轉輪', avatar:'L',  vip:5 },
+      { rank:3,  name:'玩家陳***', score:'3,600x', game:'老虎機', avatar:'陳', vip:4 },
+      { rank:4,  name:'玩家***旺', score:'2,800x', game:'百家樂', avatar:'旺', vip:6 },
+      { rank:5,  name:'玩家Sam*',  score:'2,560x', game:'龍虎鬥', avatar:'S',  vip:3 },
+      { rank:6,  name:'玩家王**',  score:'2,048x', game:'老虎機', avatar:'王', vip:5 },
+      { rank:7,  name:'玩家***龍', score:'1,888x', game:'輪盤',   avatar:'龍', vip:3 },
+      { rank:8,  name:'玩家明**',  score:'1,680x', game:'老虎機', avatar:'明', vip:4 },
+      { rank:9,  name:'玩家Chen*', score:'1,440x', game:'老虎機', avatar:'C',  vip:2 },
+      { rank:10, name:'玩家大**',  score:'1,280x', game:'百家樂', avatar:'大', vip:3 },
+      { rank:11, name:'玩家Tom**', score:'1,024x', game:'老虎機', avatar:'T',  vip:2 },
+      { rank:12, name:'玩家***金', score:'960x',   game:'龍虎鬥', avatar:'金', vip:2 },
+      { rank:13, name:'玩家小**',  score:'888x',   game:'老虎機', avatar:'小', vip:4 },
+      { rank:14, name:'玩家Max**', score:'800x',   game:'老虎機', avatar:'M',  vip:2 },
+      { rank:15, name:'玩家JK**',  score:'768x',   game:'幸運轉輪', avatar:'J',  vip:3 },
+      { rank:16, name:'玩家***旺', score:'720x',   game:'老虎機', avatar:'旺', vip:6 },
+      { rank:17, name:'玩家Lee*',  score:'688x',   game:'龍虎鬥', avatar:'L',  vip:2 },
+      { rank:18, name:'玩家阿**',  score:'640x',   game:'老虎機', avatar:'阿', vip:2 },
+      { rank:19, name:'玩家***寶', score:'600x',   game:'百家樂', avatar:'寶', vip:3 },
+      { rank:20, name:'玩家Hsu**', score:'560x',   game:'老虎機', avatar:'H',  vip:1 }
+    ],
+    event: [
+      { rank:1,  name:'玩家***旺', score:'12,880 pts', game:'四月錦標賽', avatar:'旺', vip:6 },
+      { rank:2,  name:'玩家陳***', score:'10,560 pts', game:'四月錦標賽', avatar:'陳', vip:5 },
+      { rank:3,  name:'玩家大**',  score:'9,240 pts',  game:'老虎機大亂鬥', avatar:'大', vip:4 },
+      { rank:4,  name:'玩家Lin**', score:'8,800 pts',  game:'四月錦標賽', avatar:'L',  vip:6 },
+      { rank:5,  name:'玩家王**',  score:'7,680 pts',  game:'老虎機大亂鬥', avatar:'王', vip:5 },
+      { rank:6,  name:'玩家***龍', score:'6,880 pts',  game:'四月錦標賽', avatar:'龍', vip:3 },
+      { rank:7,  name:'玩家Sam*',  score:'6,400 pts',  game:'百家樂連勝', avatar:'S',  vip:4 },
+      { rank:8,  name:'玩家明**',  score:'5,920 pts',  game:'老虎機大亂鬥', avatar:'明', vip:4 },
+      { rank:9,  name:'玩家***發', score:'5,440 pts',  game:'四月錦標賽', avatar:'發', vip:4 },
+      { rank:10, name:'玩家Chen*', score:'4,960 pts',  game:'百家樂連勝', avatar:'C',  vip:3 },
+      { rank:11, name:'玩家JK**',  score:'4,480 pts',  game:'老虎機大亂鬥', avatar:'J',  vip:3 },
+      { rank:12, name:'玩家小**',  score:'4,000 pts',  game:'四月錦標賽', avatar:'小', vip:4 },
+      { rank:13, name:'玩家Tom**', score:'3,680 pts',  game:'老虎機大亂鬥', avatar:'T',  vip:2 },
+      { rank:14, name:'玩家阿**',  score:'3,360 pts',  game:'百家樂連勝', avatar:'阿', vip:2 },
+      { rank:15, name:'玩家***金', score:'3,040 pts',  game:'四月錦標賽', avatar:'金', vip:2 },
+      { rank:16, name:'玩家Max**', score:'2,720 pts',  game:'老虎機大亂鬥', avatar:'M',  vip:2 },
+      { rank:17, name:'玩家Lee*',  score:'2,400 pts',  game:'四月錦標賽', avatar:'L',  vip:2 },
+      { rank:18, name:'玩家***富', score:'2,080 pts',  game:'百家樂連勝', avatar:'富', vip:1 },
+      { rank:19, name:'玩家***寶', score:'1,760 pts',  game:'老虎機大亂鬥', avatar:'寶', vip:3 },
+      { rank:20, name:'玩家Hsu**', score:'1,440 pts',  game:'四月錦標賽', avatar:'H',  vip:1 }
+    ]
+  },
+  avatarColors: ['#4c1d95','#065f46','#7c2d12','#1e3a5f','#831843','#1a0050'],
+  getAvatarColor(rank) {
+    return this.avatarColors[(rank - 1) % this.avatarColors.length];
+  }
+}" x-init="timer.init()">
+
+<!-- ═══════════════════════════════════════
+     頂部導航
+═══════════════════════════════════════ -->
+<header id="top-nav" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4">
+  <a href="index.html" class="flex items-center gap-2 no-underline">
+    <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+         style="background: linear-gradient(135deg, #6B21A8, #F5C842);">
+      <span style="color:#fff; font-size:16px; font-weight:900; letter-spacing:-1px;">巨</span>
+    </div>
+    <span class="logo-text text-xl">巨亨ONLINE</span>
+  </a>
+  <div class="flex items-center gap-2">
+    <template x-if="!isLoggedIn">
+      <button @click="login.show()" class="btn-outline-purple text-sm px-4 py-2">登入 / 註冊</button>
+    </template>
+    <template x-if="isLoggedIn">
+      <a href="member.html" class="flex items-center gap-2 no-underline">
+        <div class="flex flex-col items-end">
+          <span class="text-xs font-bold" style="color:var(--color-text);" x-text="userInfo.name"></span>
+          <div class="flex items-center gap-1">
+            <span class="vip-badge text-xs">VIP <span x-text="userInfo.vip"></span></span>
+            <span class="text-xs" style="color:var(--color-gold);">$<span x-text="userInfo.balance.toLocaleString()"></span></span>
+          </div>
+        </div>
+        <div class="w-9 h-9 rounded-full flex items-center justify-center"
+             style="background:linear-gradient(135deg,#6B21A8,#A855F7); border:2px solid var(--color-gold);">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+            <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+      </a>
+    </template>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     主內容
+═══════════════════════════════════════ -->
+<main class="main-content fade-in">
+
+  <!-- 頁面標題 -->
+  <div class="px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+           style="background:linear-gradient(135deg,#F5C842,#D97706);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" style="color:#1a0a00;">
+          <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 0 0-.584.859 6.753 6.753 0 0 0 6.138 5.6 6.73 6.73 0 0 0 2.743 1.346A6.707 6.707 0 0 1 9.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 0 0-2.25 2.25H18a2.25 2.25 0 0 0-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 0 1-1.112-3.173 6.73 6.73 0 0 0 2.743-1.347 6.753 6.753 0 0 0 6.139-5.6.75.75 0 0 0-.585-.858 47.077 47.077 0 0 0-3.07-.543V2.62a.75.75 0 0 0-.658-.744 49.798 49.798 0 0 0-6.093-.377 49.776 49.776 0 0 0-6.093.377.75.75 0 0 0-.657.744Zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 0 1 3.16 5.337a45.6 45.6 0 0 1 2.006-.343v.256Zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 0 1-2.863 3.207 6.72 6.72 0 0 0 .857-3.294Z" clip-rule="evenodd"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-black" style="color:var(--color-text);">排行榜</h1>
+        <p class="text-xs" style="color:var(--color-text-muted);">即時更新，競逐頂點</p>
+      </div>
+    </div>
+    <!-- 更新時間 -->
+    <div class="flex items-center gap-1.5">
+      <div class="w-2 h-2 rounded-full update-blink" style="background:#4ade80;"></div>
+      <span class="text-xs" style="color:var(--color-text-muted);">更新 <span x-text="timer.lastUpdate"></span></span>
+    </div>
+  </div>
+
+  <!-- 主 Tab -->
+  <div class="px-4 mt-3">
+    <div class="tab-bar">
+      <button class="tab-btn" :class="{ active: mainTab === 'total' }" @click="mainTab = 'total'">
+        🏆 總贏分榜
+      </button>
+      <button class="tab-btn" :class="{ active: mainTab === 'rate' }" @click="mainTab = 'rate'">
+        ⚡ 倍率榜
+      </button>
+      <button class="tab-btn" :class="{ active: mainTab === 'event' }" @click="mainTab = 'event'">
+        🎯 活動榜
+      </button>
+    </div>
+  </div>
+
+  <!-- 榜單內容 -->
+  <template x-for="boardKey in ['total','rate','event']" :key="boardKey">
+    <div x-show="mainTab === boardKey" x-transition class="pb-4">
+
+      <!-- 前三名 podium -->
+      <div class="px-4 mt-5 mb-2">
+        <div class="flex items-end justify-center gap-3">
+
+          <!-- 2nd -->
+          <div class="flex flex-col items-center gap-2 flex-1 max-w-[100px]">
+            <div class="text-xl font-black" style="color:#C0C0C0;">🥈</div>
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-xl font-black text-white avatar-ring-2"
+                 :style="'background:' + getAvatarColor(2)"
+                 x-text="boards[boardKey][1].avatar"></div>
+            <div class="text-center">
+              <p class="text-xs font-bold leading-tight" style="color:var(--color-text);" x-text="boards[boardKey][1].name"></p>
+              <p class="text-xs mt-0.5" style="color:#C0C0C0;" x-text="boards[boardKey][1].score"></p>
+            </div>
+            <div class="podium-2 rounded-t-lg w-full flex items-center justify-center py-3">
+              <span class="text-3xl font-black" style="color:#C0C0C0;">2</span>
+            </div>
+          </div>
+
+          <!-- 1st -->
+          <div class="flex flex-col items-center gap-2 flex-1 max-w-[110px]">
+            <div class="text-2xl font-black glow-pulse">👑</div>
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-black text-white avatar-ring-1"
+                 :style="'background:' + getAvatarColor(1)"
+                 x-text="boards[boardKey][0].avatar"></div>
+            <div class="text-center">
+              <p class="text-xs font-bold leading-tight" style="color:var(--color-text);" x-text="boards[boardKey][0].name"></p>
+              <p class="text-xs mt-0.5 font-black" style="color:var(--color-gold);" x-text="boards[boardKey][0].score"></p>
+            </div>
+            <div class="podium-1 rounded-t-lg w-full flex items-center justify-center py-5">
+              <span class="text-4xl font-black" style="color:var(--color-gold);">1</span>
+            </div>
+          </div>
+
+          <!-- 3rd -->
+          <div class="flex flex-col items-center gap-2 flex-1 max-w-[100px]">
+            <div class="text-xl font-black" style="color:#CD7F32;">🥉</div>
+            <div class="w-14 h-14 rounded-full flex items-center justify-center text-xl font-black text-white avatar-ring-3"
+                 :style="'background:' + getAvatarColor(3)"
+                 x-text="boards[boardKey][2].avatar"></div>
+            <div class="text-center">
+              <p class="text-xs font-bold leading-tight" style="color:var(--color-text);" x-text="boards[boardKey][2].name"></p>
+              <p class="text-xs mt-0.5" style="color:#CD7F32;" x-text="boards[boardKey][2].score"></p>
+            </div>
+            <div class="podium-3 rounded-t-lg w-full flex items-center justify-center py-2">
+              <span class="text-2xl font-black" style="color:#CD7F32;">3</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4-20 名列表 -->
+      <div class="px-4 mt-4">
+        <div class="card-purple overflow-hidden">
+          <template x-for="player in boards[boardKey].slice(3)" :key="player.rank">
+            <div class="rank-item" style="border-bottom:1px solid rgba(168,85,247,0.1);">
+              <div class="rank-badge rn" x-text="player.rank"></div>
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black text-white flex-shrink-0"
+                   :style="'background:' + getAvatarColor(player.rank)"
+                   x-text="player.avatar"></div>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold truncate" style="color:var(--color-text);" x-text="player.name"></p>
+                <p class="text-xs" style="color:var(--color-text-muted);" x-text="player.game"></p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-sm font-black" style="color:var(--color-purple-glow);" x-text="player.score"></p>
+                <p class="text-xs" style="color:var(--color-text-muted);">VIP <span x-text="player.vip"></span></p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+    </div>
+  </template>
+
+  <!-- 說明文字 -->
+  <div class="px-4 pb-4">
+    <div class="divider-gold"></div>
+    <div class="text-center">
+      <p class="text-xs" style="color:var(--color-text-muted);">排行榜資料每 30 秒自動更新 · 玩家名稱已做隱私處理</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── 底部導航 ── -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 flex items-center">
+  <a href="index.html" class="bottom-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/>
+      <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/>
+    </svg>
+    首頁
+  </a>
+  <a href="events.html" class="bottom-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z" clip-rule="evenodd"/>
+    </svg>
+    活動
+  </a>
+  <div class="flex-1 flex justify-center">
+    <button @click="lobby.show('')" class="bottom-nav-center">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+        <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd"/>
+      </svg>
+      大廳
+    </button>
+  </div>
+  <a href="leaderboard.html" class="bottom-nav-item active">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M2.25 13.5a8.25 8.25 0 0 1 8.25-8.25.75.75 0 0 1 .75.75v6.75H18a.75.75 0 0 1 .75.75 8.25 8.25 0 0 1-16.5 0Z" clip-rule="evenodd"/>
+      <path fill-rule="evenodd" d="M12.75 3a.75.75 0 0 1 .75-.75 8.25 8.25 0 0 1 8.25 8.25.75.75 0 0 1-.75.75h-7.5a.75.75 0 0 1-.75-.75V3Z" clip-rule="evenodd"/>
+    </svg>
+    排行榜
+  </a>
+  <a href="member.html" class="bottom-nav-item">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd"/>
+    </svg>
+    會員
+  </a>
+</nav>
+
+<!-- ── 登入 Modal ── -->
+<div x-show="login.open" class="modal-overlay" @click.self="login.hide()" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button @click="login.hide()" class="modal-close">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
+        <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
+      </svg>
+    </button>
+    <h2 class="modal-title">登入 / 註冊</h2>
+    <div class="tab-bar mb-5">
+      <button class="tab-btn" :class="{ active: login.tab === 'account' }" @click="login.tab = 'account'">帳號登入</button>
+      <button class="tab-btn" :class="{ active: login.tab === 'phone' }" @click="login.tab = 'phone'">手機登入</button>
+    </div>
+    <div x-show="login.tab === 'account'" class="flex flex-col gap-4">
+      <div><label class="input-label">帳號</label><input type="text" class="input-field" placeholder="請輸入帳號"></div>
+      <div><label class="input-label">密碼</label><input type="password" class="input-field" placeholder="請輸入密碼"></div>
+      <button @click="login.submit()" class="btn-gold w-full py-4 font-black text-base rounded-2xl justify-center">立即登入</button>
+    </div>
+    <div x-show="login.tab === 'phone'" class="flex flex-col gap-4">
+      <div><label class="input-label">手機號碼</label><input type="tel" class="input-field" placeholder="09XX-XXX-XXX"></div>
+      <div class="flex gap-2">
+        <input type="text" class="input-field flex-1" placeholder="驗證碼">
+        <button @click="login.sendCode()" class="btn-outline-purple px-4 flex-shrink-0 text-sm">
+          <span x-show="login.countdown === 0">發送</span>
+          <span x-show="login.countdown > 0" x-text="login.countdown + 's'"></span>
+        </button>
+      </div>
+      <button @click="login.submit()" class="btn-gold w-full py-4 font-black text-base rounded-2xl justify-center">立即登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 大廳 Modal ── -->
+<div x-show="lobby.open" class="lobby-modal-overlay" @click.self="lobby.hide()" style="display:none;">
+  <div class="lobby-iframe-wrap">
+    <div class="lobby-placeholder">
+      <div class="text-5xl">🎮</div>
+      <p class="text-base font-bold" style="color:var(--color-text);">H5 遊戲大廳</p>
+      <p class="text-sm">串接遊戲商 API 後啟用</p>
+    </div>
+  </div>
+  <button @click="lobby.hide()" class="btn-outline-purple px-6 py-3 mt-2">關閉大廳</button>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

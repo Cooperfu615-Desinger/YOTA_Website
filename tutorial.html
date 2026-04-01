@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>新手教學 — 巨亨 ONLINE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body x-data="{ login: loginModal(), lobby: lobbyModal(), activeGame: null }">
+
+<!-- 頂部導航 -->
+<header id="top-nav" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4">
+  <a href="index.html" class="flex items-center gap-2 no-underline">
+    <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#6B21A8,#F5C842);">
+      <span style="color:#fff;font-size:16px;font-weight:900;">巨</span>
+    </div>
+    <span class="logo-text text-xl">巨亨ONLINE</span>
+  </a>
+  <button @click="login.show()" class="btn-outline-purple text-sm px-4 py-2">登入 / 註冊</button>
+</header>
+
+<main class="main-content fade-in">
+
+  <!-- 頁面標題 -->
+  <div class="px-4 pt-5 pb-4" style="background:linear-gradient(180deg,var(--color-bg-card),transparent);">
+    <h1 class="text-2xl font-black mb-1">新手教學</h1>
+    <p class="text-sm" style="color:var(--color-text-muted);">從入門到精通，完整引導您享受遊戲</p>
+  </div>
+
+  <!-- 主 Tab 導航 -->
+  <div x-data="tabPanel('games')" class="sticky z-40" style="top:var(--nav-h); background:var(--color-bg); border-bottom:1px solid var(--color-border);">
+    <div class="flex overflow-x-auto" style="scrollbar-width:none;">
+      <button class="flex-shrink-0 px-5 py-3 text-sm font-bold border-b-2 transition-all"
+              :class="active==='games' ? 'border-purple-500 text-purple-400' : 'border-transparent text-gray-400'"
+              @click="setTab('games')">遊戲介紹</button>
+      <button class="flex-shrink-0 px-5 py-3 text-sm font-bold border-b-2 transition-all"
+              :class="active==='app' ? 'border-purple-500 text-purple-400' : 'border-transparent text-gray-400'"
+              @click="setTab('app')">APP特色</button>
+      <button class="flex-shrink-0 px-5 py-3 text-sm font-bold border-b-2 transition-all"
+              :class="active==='install' ? 'border-purple-500 text-purple-400' : 'border-transparent text-gray-400'"
+              @click="setTab('install')" id="install">安裝教學</button>
+    </div>
+
+    <!-- ──────── 遊戲介紹 ──────── -->
+    <div x-show="active === 'games'" class="px-4 py-4 overflow-y-auto" style="max-height:calc(100vh - 160px);">
+      <p class="text-sm mb-4" style="color:var(--color-text-muted);">點擊遊戲可直接試玩 H5 版本</p>
+
+      <!-- 遊戲卡片列表 -->
+      <div class="grid grid-cols-2 gap-3">
+
+        <!-- 遊戲卡片模板（共 6 款示範） -->
+        <template x-for="(game, i) in [
+          { name:'招財老虎機', category:'老虎機', tag:'new', color:'from-purple-900 to-purple-700', emoji:'🎰', rtp:'96.5%', desc:'5轉輪 × 3行，20條固定連線，內建免費旋轉與乘數加倍。' },
+          { name:'三寶水果盤', category:'老虎機', tag:'hot', color:'from-red-900 to-orange-700', emoji:'🍒', rtp:'97.0%', desc:'傳統台式水果盤，支援保留座功能，最高720倍獎金。' },
+          { name:'百家樂', category:'桌遊', tag:'', color:'from-green-900 to-teal-700', emoji:'🃏', rtp:'98.5%', desc:'標準百家樂，支援閒家/莊家/和局押注，即時開牌動畫。' },
+          { name:'幸運龍虎鬥', category:'桌遊', tag:'hot', color:'from-yellow-900 to-amber-700', emoji:'🐉', rtp:'96.2%', desc:'龍虎對決，下注簡單、開獎快速，最受新手歡迎。' },
+          { name:'七福神電子', category:'電子', tag:'new', color:'from-indigo-900 to-blue-700', emoji:'🎆', rtp:'95.8%', desc:'日式七福神主題，觸發神明加持可獲得大量免費旋轉。' },
+          { name:'金豬報喜', category:'電子', tag:'', color:'from-pink-900 to-rose-700', emoji:'🐷', rtp:'96.1%', desc:'春節主題 Slot，紅包加倍功能最高翻10倍獎金。' },
+        ]" :key="i">
+          <div class="card-purple cursor-pointer" @click="activeGame = game">
+            <!-- 遊戲封面 -->
+            <div class="aspect-video flex items-center justify-center relative"
+                 :class="`bg-gradient-to-br ${game.color}`">
+              <span class="text-4xl" x-text="game.emoji"></span>
+              <div class="absolute top-2 left-2">
+                <span x-show="game.tag === 'new'" class="tag-new">NEW</span>
+                <span x-show="game.tag === 'hot'" class="tag-hot">HOT</span>
+              </div>
+              <!-- 試玩按鈕 hover -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"
+                   style="background:rgba(0,0,0,0.6);">
+                <div class="btn-gold text-sm px-3 py-1.5">▶ 試玩</div>
+              </div>
+            </div>
+            <div class="p-2.5">
+              <div class="flex justify-between items-start gap-1 mb-0.5">
+                <span class="text-sm font-bold leading-tight" x-text="game.name"></span>
+                <span class="text-xs flex-shrink-0" style="color:var(--color-gold);" x-text="'RTP ' + game.rtp"></span>
+              </div>
+              <span class="text-xs px-1.5 py-0.5 rounded" x-text="game.category"
+                    style="background:rgba(168,85,247,0.2); color:var(--color-purple-light);"></span>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- 遊戲詳情 Modal -->
+      <div x-show="activeGame" x-transition class="fixed inset-0 z-50" style="display:none;">
+        <div class="modal-overlay" @click.self="activeGame = null">
+          <div class="modal-box" style="max-height:85vh;">
+            <div class="modal-handle"></div>
+            <button @click="activeGame = null" class="modal-close">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+
+            <template x-if="activeGame">
+              <div>
+                <!-- 遊戲試玩 iframe -->
+                <div class="game-trial-wrap mb-4">
+                  <div class="game-trial-placeholder">
+                    <span x-text="activeGame.emoji" style="font-size:40px;"></span>
+                    <p class="font-bold text-white" x-text="activeGame.name"></p>
+                    <p>H5 試玩載入中...</p>
+                    <p class="text-xs opacity-60">實際串接遊戲 URL 後顯示</p>
+                  </div>
+                </div>
+
+                <!-- 遊戲資訊 -->
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h3 class="text-lg font-black" x-text="activeGame.name"></h3>
+                    <span class="text-sm" x-text="activeGame.category"
+                          style="color:var(--color-purple-light);"></span>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs" style="color:var(--color-text-muted);">理論還款率</div>
+                    <div class="text-xl font-black" style="color:var(--color-gold);" x-text="activeGame.rtp"></div>
+                  </div>
+                </div>
+
+                <div class="divider-purple"></div>
+                <p class="text-sm leading-relaxed mb-4" style="color:var(--color-text-muted);" x-text="activeGame.desc"></p>
+
+                <!-- 遊戲特色 -->
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                  <div class="text-center p-2 rounded-lg" style="background:rgba(168,85,247,0.1);">
+                    <div class="text-lg mb-0.5">💰</div>
+                    <div class="text-xs" style="color:var(--color-text-muted);">最小押注</div>
+                    <div class="text-sm font-bold">$1</div>
+                  </div>
+                  <div class="text-center p-2 rounded-lg" style="background:rgba(168,85,247,0.1);">
+                    <div class="text-lg mb-0.5">🏆</div>
+                    <div class="text-xs" style="color:var(--color-text-muted);">最大獎金</div>
+                    <div class="text-sm font-bold">x9,999</div>
+                  </div>
+                  <div class="text-center p-2 rounded-lg" style="background:rgba(168,85,247,0.1);">
+                    <div class="text-lg mb-0.5">🎁</div>
+                    <div class="text-xs" style="color:var(--color-text-muted);">免費旋轉</div>
+                    <div class="text-sm font-bold">支援</div>
+                  </div>
+                </div>
+
+                <button @click="lobby.show(''); activeGame = null;" class="btn-gold w-full justify-center py-3" style="border-radius:12px;">
+                  進入大廳開始遊戲
+                </button>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────── APP 特色 ──────── -->
+    <div x-show="active === 'app'" class="px-4 py-4 overflow-y-auto" style="max-height:calc(100vh - 160px);">
+
+      <!-- 特色卡片 -->
+      <div class="space-y-3 mb-6">
+        <div class="card-gold-border p-4 flex gap-4 items-start">
+          <div class="text-3xl flex-shrink-0">🪑</div>
+          <div>
+            <h3 class="font-bold mb-1">保留座機制</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--color-text-muted);">找到心儀的老虎機台？點擊「保留座」即可佔位 15 分鐘，離開去做其他事再回來，座位依然等你！</p>
+          </div>
+        </div>
+
+        <div class="card-gold-border p-4 flex gap-4 items-start">
+          <div class="text-3xl flex-shrink-0">💬</div>
+          <div>
+            <h3 class="font-bold mb-1">社群互動系統</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--color-text-muted);">即時聊天室、豐富表情符號包，還能向好友送出虛擬禮物，讓遊戲更有樂趣！</p>
+          </div>
+        </div>
+
+        <div class="card-gold-border p-4 flex gap-4 items-start">
+          <div class="text-3xl flex-shrink-0">📊</div>
+          <div>
+            <h3 class="font-bold mb-1">即時排行榜</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--color-text-muted);">查看今日贏分冠軍、最高倍率紀錄，激勵自己挑戰更高的獎金，登上榜首！</p>
+          </div>
+        </div>
+
+        <div class="card-gold-border p-4 flex gap-4 items-start">
+          <div class="text-3xl flex-shrink-0">🔔</div>
+          <div>
+            <h3 class="font-bold mb-1">Push 推播通知</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--color-text-muted);">新活動上線、限時儲值優惠、獲獎通知，第一時間推送，絕不錯過任何好康！</p>
+          </div>
+        </div>
+
+        <div class="card-gold-border p-4 flex gap-4 items-start">
+          <div class="text-3xl flex-shrink-0">🛡️</div>
+          <div>
+            <h3 class="font-bold mb-1">安全加密傳輸</h3>
+            <p class="text-sm leading-relaxed" style="color:var(--color-text-muted);">全站採用 SSL 加密，帳號、點數資料安全有保障，讓您放心盡情遊戲。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下載按鈕 -->
+      <div class="card-purple p-4">
+        <h3 class="font-bold text-center mb-4">立即下載 巨亨 APP</h3>
+        <div class="space-y-3">
+          <a href="#ios" @click="setTab('install')" class="flex items-center gap-3 w-full px-4 py-3 rounded-xl font-bold text-white no-underline"
+             style="background:linear-gradient(135deg,#1a1a2e,#16213e); border:1.5px solid rgba(255,255,255,0.15);">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 flex-shrink-0" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <div class="flex-1">
+              <div class="text-xs opacity-70">下載於</div>
+              <div>App Store（iOS）</div>
+            </div>
+            <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#android" @click="setTab('install')" class="flex items-center gap-3 w-full px-4 py-3 rounded-xl font-bold text-white no-underline"
+             style="background:linear-gradient(135deg,#1a2e1a,#162116); border:1.5px solid rgba(255,255,255,0.15);">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 flex-shrink-0" fill="#3DDC84"><path d="M17.523 15.341a4.58 4.58 0 0 0 2.492-4.004 4.594 4.594 0 0 0-2.492-4.004l1.005-1.742a.25.25 0 0 0-.096-.341.251.251 0 0 0-.341.096l-1.02 1.764A9.427 9.427 0 0 0 12.5 6.25a9.43 9.43 0 0 0-4.571 1.856L6.908 4.342a.25.25 0 0 0-.341-.096.25.25 0 0 0-.096.341l1.005 1.742A4.594 4.594 0 0 0 4.985 10.337a4.579 4.579 0 0 0 2.491 4.004L6.47 16.083a.25.25 0 1 0 .438.245l1.01-1.755a9.44 9.44 0 0 0 4.582 1.177 9.44 9.44 0 0 0 4.582-1.177l1.01 1.755a.251.251 0 0 0 .438-.245l-1.007-1.742zM9.5 12.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+            <div class="flex-1">
+              <div class="text-xs opacity-70">下載於</div>
+              <div>Google Play / APK</div>
+            </div>
+            <svg class="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────── 安裝教學 ──────── -->
+    <div x-show="active === 'install'" x-data="tabPanel('ios')" class="overflow-y-auto" style="max-height:calc(100vh - 160px);">
+      <!-- 系統 Tab -->
+      <div class="flex gap-2 px-4 py-3" style="border-bottom:1px solid var(--color-border);">
+        <button class="flex-1 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                :class="active==='ios' ? 'text-white' : 'text-gray-400'"
+                :style="active==='ios' ? 'background:linear-gradient(135deg,#1a1a2e,#3B0764); border:1.5px solid var(--color-purple-light);' : 'background:rgba(0,0,0,0.3); border:1.5px solid var(--color-border);'"
+                @click="setTab('ios')" id="ios">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          iOS 安裝
+        </button>
+        <button class="flex-1 py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition-all"
+                :class="active==='android' ? 'text-white' : 'text-gray-400'"
+                :style="active==='android' ? 'background:linear-gradient(135deg,#0a1a0a,#166534); border:1.5px solid #4ade80;' : 'background:rgba(0,0,0,0.3); border:1.5px solid var(--color-border);'"
+                @click="setTab('android')" id="android">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="#3DDC84"><path d="M17.523 15.341a4.58 4.58 0 0 0 2.492-4.004 4.594 4.594 0 0 0-2.492-4.004l1.005-1.742a.25.25 0 0 0-.096-.341.251.251 0 0 0-.341.096l-1.02 1.764A9.427 9.427 0 0 0 12.5 6.25a9.43 9.43 0 0 0-4.571 1.856L6.908 4.342a.25.25 0 0 0-.341-.096.25.25 0 0 0-.096.341l1.005 1.742A4.594 4.594 0 0 0 4.985 10.337a4.579 4.579 0 0 0 2.491 4.004L6.47 16.083a.25.25 0 1 0 .438.245l1.01-1.755a9.44 9.44 0 0 0 4.582 1.177 9.44 9.44 0 0 0 4.582-1.177l1.01 1.755a.251.251 0 0 0 .438-.245l-1.007-1.742zM9.5 12.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Android 安裝
+        </button>
+      </div>
+
+      <!-- iOS 教學 -->
+      <div x-show="active === 'ios'" class="px-4 py-4 space-y-4">
+        <div class="p-3 rounded-xl text-sm flex gap-2" style="background:rgba(245,200,66,0.1); border:1px solid rgba(245,200,66,0.3);">
+          <span class="flex-shrink-0">⚠️</span>
+          <p style="color:var(--color-gold);">iOS 採用企業簽名安裝，需信任開發者憑證。</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <p class="font-bold mb-1">點擊下載按鈕</p>
+              <p class="text-sm" style="color:var(--color-text-muted);">點擊上方「App Store」下載按鈕，系統會提示您安裝企業應用程式。</p>
+              <div class="mt-2 rounded-lg overflow-hidden" style="background:rgba(0,0,0,0.4); border:1px solid var(--color-border); height:80px; display:flex; align-items:center; justify-content:center;">
+                <p class="text-xs" style="color:rgba(196,181,213,0.4);">[ 截圖示意：安裝提示畫面 ]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <p class="font-bold mb-1">前往「設定」信任憑證</p>
+              <p class="text-sm" style="color:var(--color-text-muted);">開啟 iPhone 的「設定」→「一般」→「VPN 與裝置管理」→ 點選「巨亨 ONLINE」。</p>
+              <div class="mt-2 rounded-lg overflow-hidden" style="background:rgba(0,0,0,0.4); border:1px solid var(--color-border); height:80px; display:flex; align-items:center; justify-content:center;">
+                <p class="text-xs" style="color:rgba(196,181,213,0.4);">[ 截圖示意：VPN與裝置管理 ]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <p class="font-bold mb-1">點擊「信任」</p>
+              <p class="text-sm" style="color:var(--color-text-muted);">點擊「信任「巨亨 ONLINE」」，並在確認彈窗再次點擊「信任」。</p>
+              <div class="mt-2 rounded-lg overflow-hidden" style="background:rgba(0,0,0,0.4); border:1px solid var(--color-border); height:80px; display:flex; align-items:center; justify-content:center;">
+                <p class="text-xs" style="color:rgba(196,181,213,0.4);">[ 截圖示意：信任確認彈窗 ]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div>
+              <p class="font-bold mb-1">返回桌面開啟 APP</p>
+              <p class="text-sm" style="color:var(--color-text-muted);">回到桌面找到「巨亨 ONLINE」圖示，點擊即可開始遊戲！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-purple p-3 mt-4">
+          <p class="text-sm font-bold mb-1" style="color:var(--color-gold);">💡 也可以加入桌面捷徑</p>
+          <p class="text-sm" style="color:var(--color-text-muted);">在 Safari 開啟官網 → 點擊「分享」→「加入主畫面」，即可建立類 APP 的桌面捷徑。</p>
+        </div>
+      </div>
+
+      <!-- Android 教學 -->
+      <div x-show="active === 'android'" class="px-4 py-4 space-y-4" id="android">
+        <div class="p-3 rounded-xl text-sm flex gap-2" style="background:rgba(74,222,128,0.1); border:1px solid rgba(74,222,128,0.3);">
+          <span class="flex-shrink-0">📱</span>
+          <p style="color:#4ade80;">Android 支援 Google Play 安裝及 APK 直接安裝兩種方式。</p>
+        </div>
+
+        <div x-data="tabPanel('gplay')">
+          <div class="tab-bar mb-4">
+            <button class="tab-btn" :class="{ active: active === 'gplay' }" @click="setTab('gplay')">Google Play</button>
+            <button class="tab-btn" :class="{ active: active === 'apk' }" @click="setTab('apk')">APK 安裝</button>
+          </div>
+
+          <div x-show="active === 'gplay'" class="space-y-4">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <p class="font-bold mb-1">開啟 Google Play</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">點擊上方「Google Play」按鈕，或在 Google Play 搜尋「巨亨 ONLINE」。</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <p class="font-bold mb-1">點擊「安裝」</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">確認應用程式資訊後，點擊「安裝」等待下載完成。</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <p class="font-bold mb-1">開啟應用程式</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">安裝完成後點擊「開啟」，登入帳號即可開始遊戲。</p>
+              </div>
+            </div>
+          </div>
+
+          <div x-show="active === 'apk'" class="space-y-4">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div>
+                <p class="font-bold mb-1">下載 APK 檔案</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">點擊「APK 下載」按鈕，等待 .apk 檔案下載完成。</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div>
+                <p class="font-bold mb-1">允許安裝未知來源</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">前往「設定」→「安全性」→「安裝未知應用程式」，允許瀏覽器或檔案管理器安裝。</p>
+                <div class="mt-2 rounded-lg overflow-hidden" style="background:rgba(0,0,0,0.4); border:1px solid var(--color-border); height:80px; display:flex; align-items:center; justify-content:center;">
+                  <p class="text-xs" style="color:rgba(196,181,213,0.4);">[ 截圖示意：安裝未知來源設定 ]</p>
+                </div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div>
+                <p class="font-bold mb-1">開啟 APK 安裝</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">在通知列或檔案管理器找到下載的 APK，點擊並選擇「安裝」。</p>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div>
+                <p class="font-bold mb-1">完成安裝，開始遊戲</p>
+                <p class="text-sm" style="color:var(--color-text-muted);">安裝完成後在桌面找到「巨亨 ONLINE」圖示，點擊進入遊戲。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- 底部導航 -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 flex items-center">
+  <a href="index.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg>
+    首頁
+  </a>
+  <a href="events.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    活動
+  </a>
+  <div class="flex-1 flex justify-center">
+    <button @click="lobby.show('')" class="bottom-nav-center">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" /></svg>
+      大廳
+    </button>
+  </div>
+  <a href="leaderboard.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2M4 20h16"/></svg>
+    排行榜
+  </a>
+  <a href="member.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    會員
+  </a>
+</nav>
+
+<!-- H5 大廳 Modal -->
+<div x-show="lobby.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+     class="lobby-modal-overlay" style="display:none;">
+  <button @click="lobby.hide()" class="absolute top-4 right-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-bold text-white" style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25);">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+    關閉
+  </button>
+  <div class="lobby-iframe-wrap">
+    <div class="lobby-placeholder">
+      <div class="text-4xl">🎮</div>
+      <p class="font-bold text-white">巨亨 ONLINE 遊戲大廳</p>
+      <p class="text-sm">H5 大廳 URL 由後端工程師串接</p>
+    </div>
+  </div>
+  <p class="text-xs text-center" style="color:rgba(255,255,255,0.5);">📱 建議橫向旋轉手機以獲得最佳體驗</p>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

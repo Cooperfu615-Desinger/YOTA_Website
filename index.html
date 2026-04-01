@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>巨亨 ONLINE — 官方網站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body x-data="{
+  login: loginModal(),
+  lobby: lobbyModal(),
+  isLoggedIn: false,
+  userInfo: { name: '玩家888', vip: 3, balance: 12580 }
+}">
+
+<!-- ═══════════════════════════════════════
+     頂部導航
+═══════════════════════════════════════ -->
+<header id="top-nav" class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4">
+  <!-- Logo -->
+  <a href="index.html" class="flex items-center gap-2 no-underline">
+    <div class="w-9 h-9 rounded-xl flex items-center justify-center"
+         style="background: linear-gradient(135deg, #6B21A8, #F5C842);">
+      <span style="color:#fff; font-size:16px; font-weight:900; letter-spacing:-1px;">巨</span>
+    </div>
+    <span class="logo-text text-xl">巨亨ONLINE</span>
+  </a>
+
+  <!-- 右側操作 -->
+  <div class="flex items-center gap-2">
+    <template x-if="!isLoggedIn">
+      <button @click="login.show()"
+              class="btn-outline-purple text-sm px-4 py-2">
+        登入 / 註冊
+      </button>
+    </template>
+    <template x-if="isLoggedIn">
+      <a href="member.html" class="flex items-center gap-2 no-underline">
+        <div class="flex flex-col items-end">
+          <span class="text-xs font-bold" style="color:var(--color-text);" x-text="userInfo.name"></span>
+          <div class="flex items-center gap-1">
+            <span class="vip-badge text-xs">VIP <span x-text="userInfo.vip"></span></span>
+            <span class="text-xs" style="color:var(--color-gold);">
+              $<span x-text="userInfo.balance.toLocaleString()"></span>
+            </span>
+          </div>
+        </div>
+        <div class="w-9 h-9 rounded-full flex items-center justify-center"
+             style="background:linear-gradient(135deg,#6B21A8,#A855F7); border:2px solid var(--color-gold);">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white">
+            <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
+          </svg>
+        </div>
+      </a>
+    </template>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     主內容
+═══════════════════════════════════════ -->
+<main class="main-content fade-in">
+
+  <!-- ── 跑馬燈 ── -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- 資訊複製兩份以無縫銜接 -->
+      <span class="marquee-item"><span class="dot"></span>【系統公告】官網改版上線，體驗全新遊戲大廳！</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家王**</b> 贏得 <b style="color:var(--color-gold);">NT$88,888</b></span>
+      <span class="marquee-item"><span class="dot"></span>【防詐騙】官方不會要求玩家提供帳號密碼，請提高警覺</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家陳**</b> 單局倍率高達 <b style="color:var(--color-gold);">2,560 倍！</b></span>
+      <span class="marquee-item"><span class="dot"></span>【維護公告】每日 05:00–05:30 例行維護，請妥善安排遊戲時間</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家Lin**</b> 贏得 <b style="color:var(--color-gold);">NT$128,000</b></span>
+      <!-- 複製一份 -->
+      <span class="marquee-item"><span class="dot"></span>【系統公告】官網改版上線，體驗全新遊戲大廳！</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家王**</b> 贏得 <b style="color:var(--color-gold);">NT$88,888</b></span>
+      <span class="marquee-item"><span class="dot"></span>【防詐騙】官方不會要求玩家提供帳號密碼，請提高警覺</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家陳**</b> 單局倍率高達 <b style="color:var(--color-gold);">2,560 倍！</b></span>
+      <span class="marquee-item"><span class="dot"></span>【維護公告】每日 05:00–05:30 例行維護</span>
+      <span class="marquee-item"><span class="dot" style="background:#ef4444; box-shadow:0 0 6px #ef4444;"></span>🎉 恭喜 <b>玩家Lin**</b> 贏得 <b style="color:var(--color-gold);">NT$128,000</b></span>
+    </div>
+  </div>
+
+  <!-- ── 廣告輪播 Banner ── -->
+  <div x-data="bannerSlider(4)" class="banner-slider">
+    <div class="banner-slides" :style="slideStyle()">
+
+      <!-- Slide 1：立即玩 主視覺 -->
+      <div class="banner-slide">
+        <div class="banner-slide-inner"
+             style="background: linear-gradient(135deg, #1a003a 0%, #3B0764 40%, #6B21A8 100%);">
+          <div class="float-anim flex flex-col items-center gap-3">
+            <div class="text-5xl font-black text-center leading-tight"
+                 style="background:linear-gradient(135deg,#F5C842,#fff,#C084FC); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; filter:drop-shadow(0 0 20px rgba(245,200,66,0.3));">
+              巨亨<br>ONLINE
+            </div>
+            <p class="text-sm" style="color:var(--color-text-muted);">全台最刺激的線上娛樂城</p>
+            <button @click="lobby.show('https://example.com/h5')"
+                    class="btn-gold mt-2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+                <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+              </svg>
+              立即玩
+            </button>
+          </div>
+          <!-- 裝飾粒子 -->
+          <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute rounded-full" style="width:200px;height:200px;top:-60px;right:-60px;background:radial-gradient(circle,rgba(168,85,247,0.2),transparent);"></div>
+            <div class="absolute rounded-full" style="width:150px;height:150px;bottom:-40px;left:-40px;background:radial-gradient(circle,rgba(245,200,66,0.15),transparent);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2：新手好禮 -->
+      <div class="banner-slide">
+        <div class="banner-slide-inner"
+             style="background: linear-gradient(135deg, #1a0a00 0%, #7C2D12 50%, #1a003a 100%);">
+          <div class="flex flex-col items-center gap-3 px-6 text-center">
+            <div class="text-xs font-bold tracking-widest" style="color:var(--color-gold); text-shadow:0 0 10px rgba(245,200,66,0.5);">新手限定</div>
+            <div class="text-3xl font-black" style="color:#fff;">首儲最高</div>
+            <div class="text-5xl font-black glow-pulse"
+                 style="background:linear-gradient(135deg,#F5C842,#FDE68A); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+              +100%
+            </div>
+            <div class="text-sm" style="color:var(--color-text-muted);">首次儲值即享雙倍點數</div>
+            <a href="deposit.html" class="btn-gold mt-1" style="font-size:14px; padding:10px 24px;">前往儲值</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3：熱門活動 -->
+      <div class="banner-slide">
+        <div class="banner-slide-inner"
+             style="background: linear-gradient(135deg, #0a1a00 0%, #166534 50%, #1a003a 100%);">
+          <div class="flex flex-col items-center gap-3 px-6 text-center">
+            <div class="text-xs font-bold tracking-widest" style="color:#4ade80;">限時活動</div>
+            <div class="text-3xl font-black text-white">百萬大獎賽</div>
+            <div class="text-lg" style="color:#4ade80;">獎金池累積至</div>
+            <div class="text-4xl font-black"
+                 style="background:linear-gradient(135deg,#F5C842,#4ade80); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+              NT$1,280,000
+            </div>
+            <a href="events.html" class="btn-gold mt-1" style="font-size:14px; padding:10px 24px;">查看活動</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4：APP 下載 -->
+      <div class="banner-slide">
+        <div class="banner-slide-inner"
+             style="background: linear-gradient(135deg, #1a003a 0%, #0F0020 50%, #1C0A3A 100%);">
+          <div class="flex flex-col items-center gap-4 px-6 text-center">
+            <div class="text-xs font-bold tracking-widest" style="color:var(--color-purple-glow);">APP 下載</div>
+            <div class="text-2xl font-black text-white">隨時隨地，<br>享受精彩娛樂</div>
+            <div class="flex gap-3 mt-1">
+              <a href="tutorial.html#ios" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white"
+                 style="background:rgba(255,255,255,0.1); border:1.5px solid rgba(255,255,255,0.2);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                iOS 下載
+              </a>
+              <a href="tutorial.html#android" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-white"
+                 style="background:rgba(255,255,255,0.1); border:1.5px solid rgba(255,255,255,0.2);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341a4.58 4.58 0 0 0 2.492-4.004 4.594 4.594 0 0 0-2.492-4.004l1.005-1.742a.25.25 0 0 0-.096-.341.251.251 0 0 0-.341.096l-1.02 1.764A9.427 9.427 0 0 0 12.5 6.25a9.43 9.43 0 0 0-4.571 1.856L6.908 4.342a.25.25 0 0 0-.341-.096.25.25 0 0 0-.096.341l1.005 1.742A4.594 4.594 0 0 0 4.985 10.337a4.579 4.579 0 0 0 2.491 4.004L6.47 16.083a.25.25 0 1 0 .438.245l1.01-1.755a9.44 9.44 0 0 0 4.582 1.177 9.44 9.44 0 0 0 4.582-1.177l1.01 1.755a.251.251 0 0 0 .438-.245l-1.007-1.742zM9.5 12.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm5 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                Android 下載
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 箭頭控制 -->
+    <button @click="prev()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center"
+            style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.2);">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+    </button>
+    <button @click="next()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center"
+            style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.2);">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+      </svg>
+    </button>
+
+    <!-- 指示點 -->
+    <div class="banner-dots">
+      <template x-for="i in total" :key="i">
+        <div class="banner-dot" :class="{ active: current === i - 1 }" @click="goTo(i - 1)"></div>
+      </template>
+    </div>
+  </div>
+
+  <!-- ── 立即玩 + 快速入口 ── -->
+  <div class="px-4 py-4" style="background:var(--color-bg-card); border-bottom:1px solid var(--color-border);">
+    <button @click="lobby.show('https://example.com/h5')"
+            class="btn-gold w-full justify-center text-lg py-4 mb-3"
+            style="border-radius:14px;">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+        <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+      </svg>
+      立即進入遊戲大廳
+    </button>
+    <!-- 快速入口 -->
+    <div class="grid grid-cols-4 gap-2">
+      <a href="deposit.html" class="flex flex-col items-center gap-1.5 py-2 rounded-xl no-underline"
+         style="background:rgba(168,85,247,0.1); border:1px solid var(--color-border);">
+        <svg class="w-6 h-6" style="color:var(--color-gold);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+        </svg>
+        <span class="text-xs" style="color:var(--color-text-muted);">儲值</span>
+      </a>
+      <a href="events.html" class="flex flex-col items-center gap-1.5 py-2 rounded-xl no-underline"
+         style="background:rgba(168,85,247,0.1); border:1px solid var(--color-border);">
+        <svg class="w-6 h-6" style="color:#f87171;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+        </svg>
+        <span class="text-xs" style="color:var(--color-text-muted);">活動</span>
+      </a>
+      <a href="leaderboard.html" class="flex flex-col items-center gap-1.5 py-2 rounded-xl no-underline"
+         style="background:rgba(168,85,247,0.1); border:1px solid var(--color-border);">
+        <svg class="w-6 h-6" style="color:#4ade80;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 8v8m-4-5v5m-4-2v2M4 20h16"/>
+        </svg>
+        <span class="text-xs" style="color:var(--color-text-muted);">排行榜</span>
+      </a>
+      <a href="tutorial.html" class="flex flex-col items-center gap-1.5 py-2 rounded-xl no-underline"
+         style="background:rgba(168,85,247,0.1); border:1px solid var(--color-border);">
+        <svg class="w-6 h-6" style="color:var(--color-purple-glow);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        <span class="text-xs" style="color:var(--color-text-muted);">教學</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ── 排行榜快報 ── -->
+  <section class="px-4 py-5" x-data="leaderboardTimer()">
+    <div class="flex items-center justify-between mb-3">
+      <div class="section-title">排行榜快報</div>
+      <div class="flex items-center gap-1.5">
+        <div class="w-1.5 h-1.5 rounded-full glow-pulse" style="background:#4ade80;"></div>
+        <span class="text-xs" style="color:var(--color-text-muted);" x-text="lastUpdate + ' 更新'"></span>
+        <a href="leaderboard.html" class="text-xs no-underline ml-2" style="color:var(--color-purple-light);">查看全榜 →</a>
+      </div>
+    </div>
+
+    <div x-data="tabPanel('win')" class="card-purple p-3">
+      <!-- Tab -->
+      <div class="tab-bar mb-3">
+        <button class="tab-btn" :class="{ active: active === 'win' }" @click="setTab('win')">總贏分榜</button>
+        <button class="tab-btn" :class="{ active: active === 'multi' }" @click="setTab('multi')">倍率榜</button>
+      </div>
+
+      <!-- 總贏分榜 -->
+      <div x-show="active === 'win'" x-transition>
+        <div class="rank-item">
+          <div class="rank-badge r1">1</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***旺</span>
+              <span class="text-sm font-bold" style="color:var(--color-gold);">NT$2,580,000</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">老虎機 · 最近活躍</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge r2">2</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***福</span>
+              <span class="text-sm font-bold" style="color:#C0C0C0;">NT$1,820,000</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">百家樂 · 3小時前</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge r3">3</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***星</span>
+              <span class="text-sm font-bold" style="color:#CD7F32;">NT$960,000</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">老虎機 · 1天前</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 倍率榜 -->
+      <div x-show="active === 'multi'" x-transition>
+        <div class="rank-item">
+          <div class="rank-badge r1">1</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***龍</span>
+              <span class="text-sm font-bold" style="color:var(--color-gold);">9,999 倍</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">獨家老虎機 · 2小時前</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge r2">2</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***霸</span>
+              <span class="text-sm font-bold" style="color:#C0C0C0;">5,120 倍</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">三寶老虎機 · 5小時前</div>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-badge r3">3</div>
+          <div class="flex-1">
+            <div class="flex justify-between">
+              <span class="text-sm font-bold">玩家***財</span>
+              <span class="text-sm font-bold" style="color:#CD7F32;">2,560 倍</span>
+            </div>
+            <div class="text-xs mt-0.5" style="color:var(--color-text-muted);">水果盤 · 昨天</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 最新消息 ── -->
+  <section class="px-4 pb-5">
+    <div class="flex items-center justify-between mb-3">
+      <div class="section-title">最新消息</div>
+      <a href="events.html" class="text-xs no-underline" style="color:var(--color-purple-light);">查看全部 →</a>
+    </div>
+    <div class="card-purple p-3">
+      <div class="news-item">
+        <span class="news-badge activity">活動</span>
+        <div>
+          <p class="news-title">【百萬大獎賽】第12期正式開跑，累積獎池突破百萬！</p>
+          <span class="text-xs" style="color:rgba(196,181,213,0.5);">2026/04/01</span>
+        </div>
+      </div>
+      <div class="news-item">
+        <span class="news-badge activity">活動</span>
+        <div>
+          <p class="news-title">【每日簽到】連續登入7天，領取神秘禮包</p>
+          <span class="text-xs" style="color:rgba(196,181,213,0.5);">2026/03/28</span>
+        </div>
+      </div>
+      <div class="news-item">
+        <span class="news-badge system">公告</span>
+        <div>
+          <p class="news-title">【系統更新】新增 Apple 帳號登入功能，iOS 用戶更方便</p>
+          <span class="text-xs" style="color:rgba(196,181,213,0.5);">2026/03/25</span>
+        </div>
+      </div>
+      <div class="news-item">
+        <span class="news-badge activity">活動</span>
+        <div>
+          <p class="news-title">【清明連假】儲值加贈15%，限時三天</p>
+          <span class="text-xs" style="color:rgba(196,181,213,0.5);">2026/03/20</span>
+        </div>
+      </div>
+      <div class="news-item">
+        <span class="news-badge system">公告</span>
+        <div>
+          <p class="news-title">【防詐騙聲明】請勿相信非官方管道的儲值優惠</p>
+          <span class="text-xs" style="color:rgba(196,181,213,0.5);">2026/03/15</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer style="background:var(--color-bg-card); border-top:1px solid var(--color-border); padding:20px 16px 8px;">
+    <div class="divider-gold"></div>
+    <div class="flex justify-center gap-4 mb-4">
+      <a href="support.html" class="text-xs no-underline" style="color:var(--color-text-muted);">客服中心</a>
+      <span style="color:var(--color-border);">|</span>
+      <a href="#" class="text-xs no-underline" style="color:var(--color-text-muted);">使用規章</a>
+      <span style="color:var(--color-border);">|</span>
+      <a href="#" class="text-xs no-underline" style="color:var(--color-text-muted);">隱私權政策</a>
+      <span style="color:var(--color-border);">|</span>
+      <a href="#" class="text-xs no-underline" style="color:var(--color-text-muted);">服務條款</a>
+    </div>
+    <p class="text-center text-xs mb-2" style="color:rgba(196,181,213,0.5);">
+      © 2026 巨亨 ONLINE 版權所有
+    </p>
+    <p class="text-center text-xs" style="color:rgba(196,181,213,0.4);">
+      ⚠️ 本遊戲限 15 歲以上使用 · 請理性娛樂，勿沉迷遊戲
+    </p>
+    <p class="text-center text-xs mt-1" style="color:rgba(196,181,213,0.35);">
+      本遊戲為模擬博弈，不涉及真實金錢交易
+    </p>
+  </footer>
+</main>
+
+<!-- ═══════════════════════════════════════
+     底部固定導航
+═══════════════════════════════════════ -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-50 flex items-center">
+  <a href="index.html" class="bottom-nav-item active">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z"/><path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z"/></svg>
+    首頁
+  </a>
+  <a href="events.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+    活動
+  </a>
+  <!-- 中央大廳 -->
+  <div class="flex-1 flex justify-center">
+    <button @click="lobby.show('https://example.com/h5')" class="bottom-nav-center">
+      <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
+        <path fill-rule="evenodd" d="M4.5 5.653c0-1.427 1.529-2.33 2.779-1.643l11.54 6.347c1.295.712 1.295 2.573 0 3.286L7.28 19.99c-1.25.687-2.779-.217-2.779-1.643V5.653Z" clip-rule="evenodd" />
+      </svg>
+      大廳
+    </button>
+  </div>
+  <a href="leaderboard.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2M4 20h16"/></svg>
+    排行榜
+  </a>
+  <a href="member.html" class="bottom-nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    會員
+  </a>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     登入 Modal
+═══════════════════════════════════════ -->
+<div x-show="login.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+     class="modal-overlay" @click.self="login.hide()" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button @click="login.hide()" class="modal-close">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <div class="inline-flex items-center gap-2 mb-1">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:linear-gradient(135deg,#6B21A8,#F5C842);">
+          <span style="color:#fff;font-size:14px;font-weight:900;">巨</span>
+        </div>
+        <span class="logo-text text-lg">巨亨ONLINE</span>
+      </div>
+      <p class="text-xs" style="color:var(--color-text-muted);">登入您的帳號以繼續</p>
+    </div>
+
+    <!-- 登入方式 Tab -->
+    <div class="tab-bar mb-4">
+      <button class="tab-btn" :class="{ active: login.tab === 'account' }" @click="login.tab = 'account'">帳號密碼</button>
+      <button class="tab-btn" :class="{ active: login.tab === 'phone' }" @click="login.tab = 'phone'">手機號碼</button>
+    </div>
+
+    <!-- 帳號密碼登入 -->
+    <div x-show="login.tab === 'account'" x-transition>
+      <div class="mb-3">
+        <label class="input-label">帳號</label>
+        <input type="text" class="input-field" placeholder="請輸入帳號" x-model="login.form.account">
+      </div>
+      <div class="mb-4">
+        <label class="input-label">密碼</label>
+        <div class="relative">
+          <input :type="login.showPwd ? 'text' : 'password'" class="input-field pr-10" placeholder="請輸入密碼" x-model="login.form.password">
+          <button @click="login.showPwd = !login.showPwd" class="absolute right-3 top-1/2 -translate-y-1/2" style="color:var(--color-text-muted);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <template x-if="!login.showPwd">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </template>
+              <template x-if="login.showPwd">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0 1 12 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 0 1 4.888-5.516M6.53 6.53A9.955 9.955 0 0 1 12 5c4.478 0 8.268 2.943 9.542 7a10.025 10.025 0 0 1-4.132 5.411M3 3l18 18"/>
+              </template>
+            </svg>
+          </button>
+        </div>
+        <div class="flex justify-end mt-1.5">
+          <a href="#" class="text-xs no-underline" style="color:var(--color-purple-light);">忘記密碼？</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機登入 -->
+    <div x-show="login.tab === 'phone'" x-transition>
+      <div class="mb-3">
+        <label class="input-label">手機號碼</label>
+        <div class="flex gap-2">
+          <div class="flex items-center px-3 rounded-xl text-sm font-bold" style="background:rgba(0,0,0,0.4); border:1.5px solid var(--color-border); color:var(--color-text-muted); min-width:60px;">+886</div>
+          <input type="tel" class="input-field flex-1" placeholder="09xxxxxxxx" x-model="login.form.phone">
+        </div>
+      </div>
+      <div class="mb-4">
+        <label class="input-label">驗證碼</label>
+        <div class="flex gap-2">
+          <input type="text" class="input-field flex-1" placeholder="請輸入驗證碼" x-model="login.form.code" maxlength="6">
+          <button @click="login.sendCode()"
+                  :disabled="login.countdown > 0 || !login.form.phone"
+                  class="text-sm font-bold px-4 rounded-xl transition-all flex-shrink-0"
+                  style="background:linear-gradient(135deg,var(--color-purple-mid),var(--color-purple)); color:#fff; min-width:90px;"
+                  :style="(login.countdown > 0 || !login.form.phone) ? 'opacity:0.5;cursor:not-allowed;' : ''">
+            <span x-text="login.countdown > 0 ? login.countdown + 's' : '發送驗證碼'"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 登入按鈕 -->
+    <button @click="login.submit(); isLoggedIn = true;"
+            class="btn-gold w-full justify-center py-3.5 mb-4"
+            :class="{ 'opacity-75': login.loading }" style="border-radius:12px;">
+      <template x-if="login.loading">
+        <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>
+        </svg>
+      </template>
+      <template x-if="!login.loading">
+        <span>登入</span>
+      </template>
+    </button>
+
+    <!-- 分隔線 -->
+    <div class="flex items-center gap-3 mb-4">
+      <div class="flex-1 h-px" style="background:var(--color-border);"></div>
+      <span class="text-xs" style="color:var(--color-text-muted);">或使用以下方式登入</span>
+      <div class="flex-1 h-px" style="background:var(--color-border);"></div>
+    </div>
+
+    <!-- 社群登入 -->
+    <div class="flex justify-center gap-4 mb-5">
+      <!-- LINE -->
+      <button class="social-login-btn" title="LINE 登入">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="#06C755"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+      </button>
+      <!-- Facebook -->
+      <button class="social-login-btn" title="Facebook 登入">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </button>
+      <!-- Google -->
+      <button class="social-login-btn" title="Google 登入">
+        <svg viewBox="0 0 24 24" class="w-6 h-6"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      </button>
+      <!-- Apple -->
+      <button class="social-login-btn" title="Apple 登入">
+        <svg viewBox="0 0 24 24" class="w-6 h-6" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      </button>
+    </div>
+
+    <!-- 尚未有帳號 -->
+    <p class="text-center text-sm" style="color:var(--color-text-muted);">
+      還沒有帳號？
+      <a href="#" class="font-bold no-underline" style="color:var(--color-gold);">立即免費註冊</a>
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     H5 大廳 Modal
+═══════════════════════════════════════ -->
+<div x-show="lobby.open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+     class="lobby-modal-overlay" style="display:none;">
+
+  <!-- 關閉按鈕 -->
+  <button @click="lobby.hide()" class="absolute top-4 right-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-bold text-white"
+          style="background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.25);">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+    關閉
+  </button>
+
+  <!-- iframe 容器 -->
+  <div class="lobby-iframe-wrap">
+    <div class="lobby-placeholder" x-show="!lobby.iframeUrl">
+      <div class="text-4xl">🎮</div>
+      <p class="font-bold text-white">巨亨 ONLINE 遊戲大廳</p>
+      <p class="text-sm">H5 大廳 URL 由後端工程師串接</p>
+      <p class="text-xs" style="color:rgba(196,181,213,0.5);">預設解析度：1280 × 720</p>
+    </div>
+    <iframe x-show="lobby.iframeUrl" :src="lobby.iframeUrl" allowfullscreen
+            style="display:none;"></iframe>
+  </div>
+
+  <!-- 手機橫屏提示 -->
+  <p class="text-xs text-center" style="color:rgba(255,255,255,0.5);">
+    📱 建議橫向旋轉手機以獲得最佳體驗
+  </p>
+</div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
