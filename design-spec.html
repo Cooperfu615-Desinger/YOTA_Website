@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>巨亨 ONLINE — 美術設計規格文件 v1.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --doc-bg: #0f1117;
+      --doc-card: #1a1d27;
+      --doc-border: rgba(255,255,255,0.08);
+      --doc-purple: #7C3AED;
+      --doc-gold: #F5C842;
+      --doc-text: #e2e8f0;
+      --doc-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--doc-bg);
+      color: var(--doc-text);
+      font-family: 'Noto Sans TC', sans-serif;
+      line-height: 1.6;
+      margin: 0;
+    }
+    /* ── 側邊欄 ── */
+    #sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 240px;
+      background: #13151f;
+      border-right: 1px solid var(--doc-border);
+      overflow-y: auto;
+      z-index: 100;
+      padding: 24px 0;
+    }
+    #sidebar .logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--doc-border);
+      margin-bottom: 16px;
+    }
+    #sidebar .nav-section {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--doc-muted);
+      padding: 12px 20px 6px;
+      text-transform: uppercase;
+    }
+    #sidebar a {
+      display: block;
+      padding: 7px 20px;
+      font-size: 13px;
+      color: var(--doc-muted);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    #sidebar a:hover, #sidebar a.active {
+      color: #fff;
+      border-left-color: var(--doc-purple);
+      background: rgba(124,58,237,0.08);
+    }
+    /* ── 主內容 ── */
+    #main {
+      margin-left: 240px;
+      padding: 48px 48px 80px;
+      max-width: 1100px;
+    }
+    /* ── 區塊標題 ── */
+    .section {
+      margin-bottom: 64px;
+      scroll-margin-top: 32px;
+    }
+    h1.doc-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      background: linear-gradient(135deg, #F5C842, #A855F7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    h2.section-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2.section-heading::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--doc-border);
+    }
+    h3.sub-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: #c084fc;
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3.sub-heading::before {
+      content: '▸';
+      color: var(--doc-gold);
+      font-size: 12px;
+    }
+    /* ── 卡片 ── */
+    .doc-card {
+      background: var(--doc-card);
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    /* ── 色票 ── */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--doc-border);
+    }
+    .swatch-color {
+      height: 64px;
+    }
+    .swatch-info {
+      background: #1e2130;
+      padding: 10px 12px;
+    }
+    .swatch-name { font-size: 12px; font-weight: 700; color: #fff; }
+    .swatch-hex {
+      font-size: 11px;
+      color: var(--doc-muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-top: 2px;
+    }
+    .swatch-usage { font-size: 11px; color: var(--doc-muted); margin-top: 4px; }
+    /* ── 表格 ── */
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .doc-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: rgba(124,58,237,0.15);
+      color: #c084fc;
+      font-weight: 700;
+      border-bottom: 1px solid var(--doc-border);
+      white-space: nowrap;
+    }
+    .doc-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--doc-border);
+      color: var(--doc-text);
+      vertical-align: top;
+    }
+    .doc-table tr:last-child td { border-bottom: none; }
+    .doc-table tr:hover td { background: rgba(255,255,255,0.02); }
+    /* ── Code ── */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: rgba(124,58,237,0.2);
+      color: #c084fc;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    /* ── Badge ── */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-required { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+    .badge-optional { background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+    .badge-animation { background: rgba(245,200,66,0.15); color: #fcd34d; border: 1px solid rgba(245,200,66,0.3); }
+    .badge-mobile { background: rgba(168,85,247,0.2); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); }
+    /* ── 元件預覽 ── */
+    .comp-preview {
+      background: #0F0020;
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+      border: 1px solid rgba(168,85,247,0.2);
+    }
+    .btn-gold-demo {
+      background: linear-gradient(135deg, #F5C842 0%, #D97706 100%);
+      color: #1a0a00;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: 15px;
+      cursor: default;
+      box-shadow: 0 4px 20px rgba(245,200,66,0.4);
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .btn-outline-demo {
+      background: transparent;
+      color: #A855F7;
+      border: 1.5px solid #A855F7;
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: default;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .btn-purple-demo {
+      background: linear-gradient(135deg, #7C3AED, #6B21A8);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: default;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    /* ── 頁面卡片 ── */
+    .page-card {
+      background: var(--doc-card);
+      border: 1px solid var(--doc-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .page-card-header {
+      padding: 14px 20px;
+      background: rgba(124,58,237,0.12);
+      border-bottom: 1px solid var(--doc-border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7C3AED, #6B21A8);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .page-card-body { padding: 16px 20px; }
+    /* ── 注意框 ── */
+    .note-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 12px 0;
+      display: flex;
+      gap: 10px;
+    }
+    .note-box.warning { background: rgba(245,200,66,0.08); border: 1px solid rgba(245,200,66,0.25); color: #fcd34d; }
+    .note-box.info    { background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.25); color: #c084fc; }
+    .note-box.success { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.25); color: #4ade80; }
+    /* ── 字型預覽 ── */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--doc-border);
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-sample { flex: 1; color: #fff; }
+    .type-meta { width: 220px; flex-shrink: 0; }
+    /* ── 動畫說明 ── */
+    .anim-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--doc-border);
+    }
+    .anim-box {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7C3AED, #A855F7);
+      flex-shrink: 0;
+    }
+    /* ── 資產清單 ── */
+    .asset-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--doc-border);
+    }
+    .asset-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(168,85,247,0.4);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    /* ── 響應式 ── */
+    @media (max-width: 900px) {
+      #sidebar { display: none; }
+      #main { margin-left: 0; padding: 24px; }
+    }
+    /* ── 封面 Hero ── */
+    .doc-hero {
+      background: linear-gradient(135deg, #1a003a 0%, #0F0020 60%, #1C0A3A 100%);
+      border: 1px solid rgba(168,85,247,0.2);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .doc-hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(168,85,247,0.2), transparent);
+      border-radius: 50%;
+    }
+    /* ── 間距系統 ── */
+    .spacing-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--doc-border);
+    }
+    .spacing-bar {
+      background: linear-gradient(90deg, #7C3AED, #A855F7);
+      border-radius: 2px;
+      height: 20px;
+    }
+    /* ── 複製提示 ── */
+    .hex-copy {
+      cursor: pointer;
+      user-select: all;
+    }
+    .hex-copy:hover { color: #fff; }
+    /* 頁面進度條 */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 240px; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #7C3AED, #F5C842);
+      z-index: 200;
+      transform-origin: left;
+      transition: transform 0.1s;
+    }
+    /* ── 打印樣式 ── */
+    @media print {
+      #sidebar, #progress-bar { display: none; }
+      #main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 進度條 -->
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- ═══════════ 側邊欄 ═══════════ -->
+<nav id="sidebar">
+  <div class="logo">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6B21A8,#F5C842);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;">巨</div>
+      <span style="font-size:14px;font-weight:800;background:linear-gradient(135deg,#F5C842,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">巨亨ONLINE</span>
+    </div>
+    <div style="font-size:11px;color:#64748b;">設計規格文件 v1.0</div>
+    <div style="font-size:10px;color:#475569;margin-top:2px;">2026/04/01</div>
+  </div>
+
+  <div class="nav-section">概覽</div>
+  <a href="#overview">專案概覽</a>
+  <a href="#principles">設計原則</a>
+
+  <div class="nav-section">設計語言</div>
+  <a href="#colors">色彩系統</a>
+  <a href="#typography">字型規格</a>
+  <a href="#spacing">間距系統</a>
+  <a href="#radius">圓角與陰影</a>
+
+  <div class="nav-section">元件庫</div>
+  <a href="#buttons">按鈕元件</a>
+  <a href="#cards">卡片元件</a>
+  <a href="#inputs">輸入元件</a>
+  <a href="#nav-comp">導航元件</a>
+  <a href="#modals">彈窗元件</a>
+  <a href="#badges">標籤徽章</a>
+
+  <div class="nav-section">頁面規格</div>
+  <a href="#page-home">1.0 首頁</a>
+  <a href="#page-tutorial">2.0 新手教學</a>
+  <a href="#page-deposit">3.0 儲值專區</a>
+  <a href="#page-events">4.0 熱門活動</a>
+  <a href="#page-leaderboard">5.0 排行榜</a>
+  <a href="#page-member">6.0 會員專區</a>
+  <a href="#page-support">7.0 客服中心</a>
+
+  <div class="nav-section">規格說明</div>
+  <a href="#interactions">互動動畫</a>
+  <a href="#responsive">響應式規格</a>
+  <a href="#assets">資產需求清單</a>
+  <a href="#accessibility">無障礙規範</a>
+</nav>
+
+<!-- ═══════════ 主內容 ═══════════ -->
+<main id="main">
+
+  <!-- ── 封面 ── -->
+  <div class="doc-hero">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;color:#a78bfa;text-transform:uppercase;margin-bottom:12px;">Design Specification Document</div>
+    <h1 class="doc-title">巨亨 ONLINE 官方網站</h1>
+    <div style="font-size:18px;font-weight:600;color:#e2e8f0;margin-bottom:16px;">美術設計規格文件 <span style="color:#64748b;font-size:14px;font-weight:400;">v1.0</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px;color:#94a3b8;">
+      <div><span style="color:#64748b;">產品</span><br><b style="color:#e2e8f0;">巨亨 ONLINE 遊戲官方網站</b></div>
+      <div><span style="color:#64748b;">目標市場</span><br><b style="color:#e2e8f0;">台灣（繁體中文）</b></div>
+      <div><span style="color:#64748b;">主要載體</span><br><b style="color:#e2e8f0;">手機優先（Mobile-First）</b></div>
+      <div><span style="color:#64748b;">版本日期</span><br><b style="color:#e2e8f0;">2026 / 04 / 01</b></div>
+      <div><span style="color:#64748b;">原型連結</span><br><b><a href="https://cooperfu615-desinger.github.io/YOTA_Website/" target="_blank" style="color:#a78bfa;">GitHub Pages 預覽</a></b></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       1. 專案概覽
+  ══════════════════════════════ -->
+  <section class="section" id="overview">
+    <h2 class="section-heading">專案概覽</h2>
+
+    <div class="note-box info">
+      <span>ℹ️</span>
+      <div>本文件為 HTML 原型的美術設計交付規格，美術夥伴可依此進行 Figma 視覺精修。原型採用紫色博弈風格，所有互動已可在瀏覽器驗證。</div>
+    </div>
+
+    <h3 class="sub-heading">網站架構（Sitemap）</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>頁面 ID</th><th>名稱</th><th>檔案</th><th>核心功能</th><th>備註</th></tr></thead>
+        <tbody>
+          <tr><td><code>1.0</code></td><td>首頁</td><td><code>index.html</code></td><td>Banner輪播、跑馬燈、排行榜、最新消息</td><td>主要流量入口</td></tr>
+          <tr><td><code>2.0</code></td><td>新手教學</td><td><code>tutorial.html</code></td><td>遊戲介紹+試玩、APP特色、安裝教學</td><td>含遊戲 iframe</td></tr>
+          <tr><td><code>3.0</code></td><td>儲值專區</td><td><code>deposit.html</code></td><td>信用卡/ATM/超商/點數卡儲值</td><td>需金流串接</td></tr>
+          <tr><td><code>4.0</code></td><td>熱門活動</td><td><code>events.html</code></td><td>活動列表、獲獎名單</td><td>—</td></tr>
+          <tr><td><code>5.0</code></td><td>排行榜</td><td><code>leaderboard.html</code></td><td>總贏分榜、倍率榜、活動榜</td><td>即時更新</td></tr>
+          <tr><td><code>6.0</code></td><td>會員專區</td><td><code>member.html</code></td><td>個人資料、紀錄、VIP、序號兌換</td><td>需登入</td></tr>
+          <tr><td><code>7.0</code></td><td>客服中心</td><td><code>support.html</code></td><td>FAQ、LINE 客服</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       2. 設計原則
+  ══════════════════════════════ -->
+  <section class="section" id="principles">
+    <h2 class="section-heading">設計原則</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">🌙</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">深色沉浸氛圍</div>
+        <div style="font-size:13px;color:var(--doc-muted);">全站深色背景，強調遊戲臨場感與奢華感，避免白底設計。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">💜</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">紫金雙主調</div>
+        <div style="font-size:13px;color:var(--doc-muted);">紫色象徵尊貴神秘，金色強調獎勵與轉化按鈕，對比清晰。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">📱</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">手機優先</div>
+        <div style="font-size:13px;color:var(--doc-muted);">以 375px 為基準設計，底部導航固定可觸及，避免過小點擊區域。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">⚡</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">引導轉化</div>
+        <div style="font-size:13px;color:var(--doc-muted);">每個頁面須有明確主要 CTA（金色按鈕），引導儲值或進入遊戲。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">✨</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">光暈與粒子</div>
+        <div style="font-size:13px;color:var(--doc-muted);">適度使用發光效果強調重要元素，背景可加入星點/粒子裝飾。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-size:24px;margin-bottom:8px;">🔒</div>
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;">合規警語</div>
+        <div style="font-size:13px;color:var(--doc-muted);">頁尾須顯示 15+ 警語、防沉迷聲明，字體小但清楚。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       3. 色彩系統
+  ══════════════════════════════ -->
+  <section class="section" id="colors">
+    <h2 class="section-heading">色彩系統</h2>
+
+    <h3 class="sub-heading">背景色（Background）</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#0F0020;"></div>
+        <div class="swatch-info"><div class="swatch-name">BG-Base</div><div class="swatch-hex hex-copy">#0F0020</div><div class="swatch-usage">全站底色</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1C0A3A;"></div>
+        <div class="swatch-info"><div class="swatch-name">BG-Card</div><div class="swatch-hex hex-copy">#1C0A3A</div><div class="swatch-usage">卡片、模組背景</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#250D48;"></div>
+        <div class="swatch-info"><div class="swatch-name">BG-Card-2</div><div class="swatch-hex hex-copy">#250D48</div><div class="swatch-usage">次層卡片</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#13151f;"></div>
+        <div class="swatch-info"><div class="swatch-name">BG-Nav</div><div class="swatch-hex hex-copy">#13151F</div><div class="swatch-usage">導航列</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">主色 — 紫（Primary Purple）</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3B0764;"></div>
+        <div class="swatch-info"><div class="swatch-name">Purple-Dark</div><div class="swatch-hex hex-copy">#3B0764</div><div class="swatch-usage">深紫背景、跑馬燈</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B21A8;"></div>
+        <div class="swatch-info"><div class="swatch-name">Purple</div><div class="swatch-hex hex-copy">#6B21A8</div><div class="swatch-usage">主色，logo漸層</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7C3AED;"></div>
+        <div class="swatch-info"><div class="swatch-name">Purple-Mid</div><div class="swatch-hex hex-copy">#7C3AED</div><div class="swatch-usage">Active Tab、按鈕漸層</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#A855F7;"></div>
+        <div class="swatch-info"><div class="swatch-name">Purple-Light</div><div class="swatch-hex hex-copy">#A855F7</div><div class="swatch-usage">外框按鈕、連結</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C084FC;"></div>
+        <div class="swatch-info"><div class="swatch-name">Purple-Glow</div><div class="swatch-hex hex-copy">#C084FC</div><div class="swatch-usage">Hover 發光效果</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">強調色 — 金（Accent Gold）</h3>
+    <div class="note-box warning">
+      <span>⚠️</span>
+      <div>金色為主要 CTA 色彩，<b>所有轉化按鈕（儲值、立即玩、確認）皆使用金色</b>。避免濫用，保持稀缺感。</div>
+    </div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#F5C842,#D97706);"></div>
+        <div class="swatch-info"><div class="swatch-name">Gold（漸層）</div><div class="swatch-hex hex-copy">#F5C842 → #D97706</div><div class="swatch-usage">CTA 主按鈕漸層</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F5C842;"></div>
+        <div class="swatch-info"><div class="swatch-name">Gold</div><div class="swatch-hex hex-copy">#F5C842</div><div class="swatch-usage">金額文字、排名、icon</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FDE68A;"></div>
+        <div class="swatch-info"><div class="swatch-name">Gold-Light</div><div class="swatch-hex hex-copy">#FDE68A</div><div class="swatch-usage">跑馬燈文字、說明</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D97706;"></div>
+        <div class="swatch-info"><div class="swatch-name">Gold-Dark</div><div class="swatch-hex hex-copy">#D97706</div><div class="swatch-usage">按鈕 hover、陰影</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">狀態色（Status）</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4ade80;"></div>
+        <div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex hex-copy">#4ADE80</div><div class="swatch-usage">成功、Android</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#ef4444;"></div>
+        <div class="swatch-info"><div class="swatch-name">Error / Hot</div><div class="swatch-hex hex-copy">#EF4444</div><div class="swatch-usage">錯誤、HOT badge</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#06C755;"></div>
+        <div class="swatch-info"><div class="swatch-name">LINE Green</div><div class="swatch-hex hex-copy">#06C755</div><div class="swatch-usage">LINE 客服專用</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">文字色（Text）</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F3E8FF;"></div>
+        <div class="swatch-info"><div class="swatch-name">Text-Primary</div><div class="swatch-hex hex-copy">#F3E8FF</div><div class="swatch-usage">主要內文、標題</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C4B5D5;"></div>
+        <div class="swatch-info"><div class="swatch-name">Text-Muted</div><div class="swatch-hex hex-copy">#C4B5D5</div><div class="swatch-usage">次要說明文字</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1a0a00;"></div>
+        <div class="swatch-info"><div class="swatch-name">Text-OnGold</div><div class="swatch-hex hex-copy">#1A0A00</div><div class="swatch-usage">金色按鈕上的文字</div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-heading">邊框色（Border）</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>名稱</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>Border-Purple</code></td><td><code>rgba(168,85,247,0.3)</code></td><td>卡片、輸入框預設邊框</td></tr>
+          <tr><td><code>Border-Gold</code></td><td><code>rgba(245,200,66,0.4)</code></td><td>特殊強調卡片、H5大廳 Modal</td></tr>
+          <tr><td><code>Border-Focus</code></td><td><code>#A855F7 + glow</code></td><td>輸入框 Focus 狀態</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">排名專用色</h3>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#F5C842,#D97706);"></div>
+        <div class="swatch-info"><div class="swatch-name">Rank-1 金</div><div class="swatch-hex hex-copy">#F5C842 → #D97706</div><div class="swatch-usage">第1名徽章</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#C0C0C0,#808080);"></div>
+        <div class="swatch-info"><div class="swatch-name">Rank-2 銀</div><div class="swatch-hex hex-copy">#C0C0C0 → #808080</div><div class="swatch-usage">第2名徽章</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:linear-gradient(135deg,#CD7F32,#8B4513);"></div>
+        <div class="swatch-info"><div class="swatch-name">Rank-3 銅</div><div class="swatch-hex hex-copy">#CD7F32 → #8B4513</div><div class="swatch-usage">第3名徽章</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       4. 字型規格
+  ══════════════════════════════ -->
+  <section class="section" id="typography">
+    <h2 class="section-heading">字型規格</h2>
+
+    <div class="note-box info">
+      <span>📌</span>
+      <div>主要字型：<b>Noto Sans TC</b>（Google Fonts，免費授權）。標題建議使用 800–900 weight，內文使用 400–600。</div>
+    </div>
+
+    <div class="doc-card">
+      <div class="type-row">
+        <div class="type-sample" style="font-size:32px;font-weight:900;background:linear-gradient(135deg,#F5C842,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">巨亨 ONLINE</div>
+        <div class="type-meta"><code style="font-size:11px;">Logo Text</code><br><span style="font-size:12px;color:var(--doc-muted);">32px / 900 / 漸層</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:24px;font-weight:800;color:#fff;">頁面大標題</div>
+        <div class="type-meta"><code style="font-size:11px;">Heading-XL</code><br><span style="font-size:12px;color:var(--doc-muted);">24px / 800 / #fff</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:20px;font-weight:800;color:#fff;">區塊標題</div>
+        <div class="type-meta"><code style="font-size:11px;">Heading-L</code><br><span style="font-size:12px;color:var(--doc-muted);">20px / 800 / #fff</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:18px;font-weight:800;color:#fff;">分區標題（帶左側色條）</div>
+        <div class="type-meta"><code style="font-size:11px;">Section-Title</code><br><span style="font-size:12px;color:var(--doc-muted);">18px / 800 / 左4px色條</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:16px;font-weight:700;color:#fff;">按鈕文字 / 卡片標題</div>
+        <div class="type-meta"><code style="font-size:11px;">Heading-S</code><br><span style="font-size:12px;color:var(--doc-muted);">16px / 700 / #fff</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:14px;font-weight:400;color:#C4B5D5;">內文說明文字，介紹遊戲功能與活動細節。</div>
+        <div class="type-meta"><code style="font-size:11px;">Body</code><br><span style="font-size:12px;color:var(--doc-muted);">14px / 400 / Muted</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:12px;font-weight:600;color:#C4B5D5;">次要說明 · 日期 · 標籤文字</div>
+        <div class="type-meta"><code style="font-size:11px;">Caption</code><br><span style="font-size:12px;color:var(--doc-muted);">12px / 600 / Muted</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-sample" style="font-size:10px;font-weight:700;letter-spacing:0.05em;color:#C4B5D5;">BADGE · TAG · 底部導航標籤</div>
+        <div class="type-meta"><code style="font-size:11px;">Label</code><br><span style="font-size:12px;color:var(--doc-muted);">10px / 700 / letter-spacing</span></div>
+      </div>
+      <div class="type-row" style="border-bottom:none;">
+        <div class="type-sample" style="font-size:36px;font-weight:900;background:linear-gradient(135deg,#F5C842,#FDE68A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">+100%</div>
+        <div class="type-meta"><code style="font-size:11px;">Promo-Hero</code><br><span style="font-size:12px;color:var(--doc-muted);">36–48px / 900 / 金色漸層</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       5. 間距系統
+  ══════════════════════════════ -->
+  <section class="section" id="spacing">
+    <h2 class="section-heading">間距系統</h2>
+    <div class="doc-card">
+      <div class="spacing-item"><div class="spacing-bar" style="width:4px;"></div><code>spacing-1</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">4px — 元素內小間距</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:8px;"></div><code>spacing-2</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">8px — icon 與文字間距</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:12px;"></div><code>spacing-3</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">12px — 卡片內 padding 小</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:16px;"></div><code>spacing-4</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">16px — 區塊間、列表間距</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:20px;"></div><code>spacing-5</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">20px — 卡片 padding 標準</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:24px;"></div><code>spacing-6</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">24px — Modal padding、大卡片</span></div>
+      <div class="spacing-item"><div class="spacing-bar" style="width:32px;"></div><code>spacing-8</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">32px — Modal padding 水平</span></div>
+      <div class="spacing-item" style="border-bottom:none;"><div class="spacing-bar" style="width:48px;"></div><code>spacing-12</code><span style="font-size:13px;color:var(--doc-muted);margin-left:8px;">48px — 頁面 Section 間距</span></div>
+    </div>
+
+    <h3 class="sub-heading">固定高度</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>元件</th><th>高度</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>頂部導航（Header）</td><td><code>60px</code></td><td>手機版，桌面版 70px</td></tr>
+          <tr><td>底部導航（Bottom Nav）</td><td><code>64px</code></td><td>固定，含安全區域</td></tr>
+          <tr><td>跑馬燈（Marquee）</td><td><code>32px</code></td><td>導航列正下方</td></tr>
+          <tr><td>廣告 Banner</td><td><code>aspect-ratio 16:7</code></td><td>滿版寬，高度自適應</td></tr>
+          <tr><td>底部中央大廳按鈕</td><td><code>54×54px</code></td><td>圓形，上凸 20px</td></tr>
+          <tr><td>底部導航 icon</td><td><code>22×22px</code></td><td>SVG，active 時金色發光</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       6. 圓角與陰影
+  ══════════════════════════════ -->
+  <section class="section" id="radius">
+    <h2 class="section-heading">圓角與陰影</h2>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>用途</th><th>圓角值</th><th>範例</th></tr></thead>
+        <tbody>
+          <tr><td>按鈕（圓形款）</td><td><code>border-radius: 50px</code></td><td>立即玩、登入、確認儲值</td></tr>
+          <tr><td>按鈕（方形款）</td><td><code>border-radius: 12–14px</code></td><td>「立即進入遊戲大廳」全寬按鈕</td></tr>
+          <tr><td>卡片、Modal</td><td><code>border-radius: 12px</code></td><td>新聞卡、活動卡、Modal 主體</td></tr>
+          <tr><td>Modal（底部彈出）</td><td><code>border-radius: 20px 20px 0 0</code></td><td>登入 Modal</td></tr>
+          <tr><td>Badge / Tag</td><td><code>border-radius: 4–6px</code></td><td>NEW、HOT、活動/公告</td></tr>
+          <tr><td>頭像圓圈</td><td><code>border-radius: 50%</code></td><td>排行榜頭像、會員頭像</td></tr>
+          <tr><td>輸入框</td><td><code>border-radius: 10px</code></td><td>帳號、密碼、序號輸入</td></tr>
+          <tr><td>Logo 圖示</td><td><code>border-radius: 12–14px</code></td><td>頂部 Logo 方塊</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub-heading">陰影規格</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>元件</th><th>陰影值</th></tr></thead>
+        <tbody>
+          <tr><td>金色 CTA 按鈕</td><td><code>0 4px 20px rgba(245,200,66,0.4), 0 2px 8px rgba(0,0,0,0.4)</code></td></tr>
+          <tr><td>金色按鈕 Hover</td><td><code>0 8px 28px rgba(245,200,66,0.55)</code></td></tr>
+          <tr><td>底部大廳圓鈕</td><td><code>0 0 20px rgba(245,200,66,0.5), 0 4px 12px rgba(0,0,0,0.4)</code></td></tr>
+          <tr><td>第1名徽章</td><td><code>0 0 12px rgba(245,200,66,0.5)</code></td></tr>
+          <tr><td>紫色按鈕 Active Tab</td><td><code>0 2px 12px rgba(124,58,237,0.4)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       7. 按鈕元件
+  ══════════════════════════════ -->
+  <section class="section" id="buttons">
+    <h2 class="section-heading">按鈕元件</h2>
+
+    <div class="comp-preview">
+      <button class="btn-gold-demo">▶ 立即玩</button>
+      <button class="btn-gold-demo" style="font-size:14px;padding:10px 24px;">前往儲值</button>
+      <button class="btn-outline-demo">登入 / 註冊</button>
+      <button class="btn-purple-demo" style="font-size:13px;padding:8px 16px;">總贏分榜</button>
+      <button style="background:transparent;color:#a78bfa;border:none;font-size:13px;font-family:'Noto Sans TC',sans-serif;cursor:default;">查看全榜 →</button>
+    </div>
+
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>按鈕名稱</th><th>用途</th><th>規格</th><th>狀態</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>btn-gold</b></td>
+            <td>主要 CTA（立即玩、儲值、確認）</td>
+            <td>漸層 #F5C842→#D97706<br>圓角 50px，padding 12×32px<br>字 16px/700，深色文字 #1a0a00</td>
+            <td>Hover：上移 1px + 陰影加強<br>Active：縮小 0.98<br>Loading：金色旋轉圈</td>
+          </tr>
+          <tr>
+            <td><b>btn-outline-purple</b></td>
+            <td>次要操作（登入/註冊、外框）</td>
+            <td>透明背景，紫色邊框 1.5px<br>圓角 50px，字 14px/600，紫色</td>
+            <td>Hover：淡紫背景 + 紫色光暈</td>
+          </tr>
+          <tr>
+            <td><b>tab-btn.active</b></td>
+            <td>Tab 選中狀態</td>
+            <td>漸層 #7C3AED→#6B21A8<br>白色文字，圓角 7px</td>
+            <td>紫色陰影 box-shadow</td>
+          </tr>
+          <tr>
+            <td><b>bottom-nav-center</b></td>
+            <td>底部大廳圓形主按鈕</td>
+            <td>金色漸層圓形 54×54px<br>上凸 20px，白色邊框 3px</td>
+            <td>Hover：上移 2px + 金色光暈加強</td>
+          </tr>
+          <tr>
+            <td><b>social-login-btn</b></td>
+            <td>社群登入（LINE/FB/Google/Apple）</td>
+            <td>圓形 48×48px，半透明背景<br>紫色邊框，品牌原色 icon</td>
+            <td>Hover：上移 2px，邊框加亮</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       8. 卡片元件
+  ══════════════════════════════ -->
+  <section class="section" id="cards">
+    <h2 class="section-heading">卡片元件</h2>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>卡片類型</th><th>背景</th><th>邊框</th><th>圓角</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><b>card-purple</b></td><td>#1C0A3A</td><td>紫色 30% 透明</td><td>12px</td><td>排行榜、新聞、遊戲卡</td></tr>
+          <tr><td><b>card-gold-border</b></td><td>深紫漸層</td><td>金色 40% 透明</td><td>12px</td><td>新手教學特色說明</td></tr>
+          <tr><td><b>deposit-card</b></td><td>#1C0A3A</td><td>紫色（選中變金色）</td><td>12px</td><td>儲值金額選擇</td></tr>
+          <tr><td><b>game-card</b></td><td>各遊戲漸層色</td><td>紫色</td><td>12px</td><td>遊戲介紹卡</td></tr>
+          <tr><td><b>rank-top3</b></td><td>金/銀/銅漸層</td><td>對應金屬色</td><td>圓形</td><td>排行榜前三名</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box info">
+      <span>📌</span>
+      <div>Hover 效果：卡片 hover 時 <b>border-color 加深至 60%</b>、<b>translateY(-2px)</b>，提升互動回饋感。</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       9. 輸入元件
+  ══════════════════════════════ -->
+  <section class="section" id="inputs">
+    <h2 class="section-heading">輸入元件</h2>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>元件</th><th>規格</th><th>Focus 狀態</th></tr></thead>
+        <tbody>
+          <tr><td><b>input-field</b></td><td>深色底 rgba(0,0,0,0.4)，紫色邊框，圓角 10px，padding 13×14px，字 15px</td><td>邊框變 #A855F7 + glow 0 0 0 3px rgba(168,85,247,0.15)</td></tr>
+          <tr><td><b>input-label</b></td><td>13px / 600，灰紫色 #C4B5D5，距輸入框 6px</td><td>—</td></tr>
+          <tr><td><b>密碼顯示 toggle</b></td><td>右側眼睛 icon，點擊切換明暗</td><td>—</td></tr>
+          <tr><td><b>驗證碼發送按鈕</b></td><td>寬 90px，紫色漸層，倒數計時顯示</td><td>disabled 時 opacity 0.5</td></tr>
+          <tr><td><b>Error 狀態</b></td><td>邊框變紅 #ef4444，下方顯示紅色提示文字 12px</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       10. 導航元件
+  ══════════════════════════════ -->
+  <section class="section" id="nav-comp">
+    <h2 class="section-heading">導航元件</h2>
+    <h3 class="sub-heading">頂部導航（Header）</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <tbody>
+          <tr><td style="width:140px;"><b>高度</b></td><td>60px（手機）/ 70px（桌面）</td></tr>
+          <tr><td><b>背景</b></td><td>深色漸層 + backdrop-filter: blur(12px)，半透明玻璃效果</td></tr>
+          <tr><td><b>左側 Logo</b></td><td>36×36px 漸層方塊（紫→金）+ 品牌名稱漸層文字</td></tr>
+          <tr><td><b>右側（未登入）</b></td><td>「登入 / 註冊」紫色外框按鈕</td></tr>
+          <tr><td><b>右側（已登入）</b></td><td>暱稱 + VIP Badge + 餘額 + 頭像圓圈（紫色漸層 + 金色邊框）</td></tr>
+          <tr><td><b>底部線</b></td><td>1px 紫色半透明邊框</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">底部導航（Bottom Nav）</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <tbody>
+          <tr><td style="width:140px;"><b>高度</b></td><td>64px，固定於視窗底部</td></tr>
+          <tr><td><b>背景</b></td><td>深色漸層 + backdrop-filter: blur(12px)</td></tr>
+          <tr><td><b>Tab 數量</b></td><td>5 個：首頁 / 活動 / 【大廳圓鈕】/ 排行榜 / 會員</td></tr>
+          <tr><td><b>Active 狀態</b></td><td>金色圖示 + 金色文字 + 圖示金色發光 drop-shadow</td></tr>
+          <tr><td><b>大廳中央圓鈕</b></td><td>金色漸層圓形 54×54px，上凸 20px，3px 深色邊框隔離</td></tr>
+          <tr><td><b>Icon 尺寸</b></td><td>22×22px SVG，stroke-width 1.8</td></tr>
+          <tr><td><b>Label 尺寸</b></td><td>10px / 700</td></tr>
+          <tr><td><b>頂部線</b></td><td>1px 紫色半透明邊框</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">跑馬燈（Marquee）</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <tbody>
+          <tr><td style="width:140px;"><b>高度</b></td><td>32px</td></tr>
+          <tr><td><b>背景</b></td><td>深紫漸層 linear-gradient(90deg, #3B0764, rgba(107,33,168,0.6), #3B0764)</td></tr>
+          <tr><td><b>動畫</b></td><td>translateX 30秒 linear infinite，hover 暫停</td></tr>
+          <tr><td><b>內容</b></td><td>系統公告（圓點藍紫）+ 中獎廣播（圓點紅色 + 金色文字）</td></tr>
+          <tr><td><b>字型</b></td><td>12px，金色亮色 #FDE68A</td></tr>
+          <tr><td><b>圓點</b></td><td>5×5px 圓形，公告為紫色發光，中獎為紅色發光</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       11. 彈窗元件
+  ══════════════════════════════ -->
+  <section class="section" id="modals">
+    <h2 class="section-heading">彈窗元件</h2>
+
+    <h3 class="sub-heading">登入 Modal</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <tbody>
+          <tr><td style="width:160px;"><b>出現方式</b></td><td>從底部滑入（slide-up animation，0.3s cubic-bezier）</td></tr>
+          <tr><td><b>遮罩</b></td><td>rgba(0,0,0,0.75) + backdrop-filter blur(4px)</td></tr>
+          <tr><td><b>Modal 外觀</b></td><td>上圓角 20px，深紫漸層，最大寬度 480px，最大高度 90vh</td></tr>
+          <tr><td><b>頂部 Handle</b></td><td>36×4px 圓條，紫色 40% 透明</td></tr>
+          <tr><td><b>關閉按鈕</b></td><td>右上 32×32px 圓形，半透明紫色</td></tr>
+          <tr><td><b>登入方式 Tab</b></td><td>帳號密碼 / 手機號碼，2欄等寬</td></tr>
+          <tr><td><b>社群登入</b></td><td>LINE、Facebook、Google、Apple，品牌官方色 icon，48×48px 圓形</td></tr>
+          <tr><td><b>標題漸層</b></td><td>金色 → 紫色發光，文字漸層</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">H5 大廳 Modal</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <tbody>
+          <tr><td style="width:160px;"><b>用途</b></td><td>點擊「立即玩 / 大廳」後展開 H5 遊戲畫面</td></tr>
+          <tr><td><b>遮罩</b></td><td>全黑 rgba(0,0,0,0.92)，z-index 2000</td></tr>
+          <tr><td><b>iframe 容器</b></td><td>aspect-ratio 16:9，最大化可用螢幕空間，金色邊框，圓角 8px，金色光暈</td></tr>
+          <tr><td><b>關閉按鈕</b></td><td>右上角半透明白色按鈕，文字「關閉」</td></tr>
+          <tr><td><b>提示文字</b></td><td>下方小字「建議橫向旋轉手機」</td></tr>
+          <tr><td><b>H5 解析度</b></td><td>1280 × 720（橫式）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       12. 標籤徽章
+  ══════════════════════════════ -->
+  <section class="section" id="badges">
+    <h2 class="section-heading">標籤徽章</h2>
+    <div class="comp-preview" style="gap:10px;flex-wrap:wrap;">
+      <span style="display:inline-block;background:#F5C842;color:#1a0a00;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:0.05em;">NEW</span>
+      <span style="display:inline-block;background:#dc2626;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;">HOT</span>
+      <span style="display:inline-block;background:rgba(245,200,66,0.2);color:#F5C842;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;border:1px solid rgba(245,200,66,0.4);">活動</span>
+      <span style="display:inline-block;background:rgba(168,85,247,0.2);color:#C084FC;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;border:1px solid rgba(168,85,247,0.4);">公告</span>
+      <span style="display:inline-block;background:rgba(74,222,128,0.15);color:#4ade80;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid rgba(74,222,128,0.3);">進行中</span>
+      <span style="display:inline-block;background:rgba(245,200,66,0.15);color:#fcd34d;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid rgba(245,200,66,0.3);">即將開始</span>
+      <span style="display:inline-block;background:rgba(100,116,139,0.2);color:#94a3b8;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;border:1px solid rgba(100,116,139,0.3);">已結束</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:50px;background:linear-gradient(135deg,#F5C842,#D97706);color:#1a0a00;font-size:11px;font-weight:700;">VIP 3</span>
+    </div>
+    <div class="doc-card" style="margin-top:12px;">
+      <table class="doc-table">
+        <thead><tr><th>Badge</th><th>背景</th><th>文字色</th><th>尺寸</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><b>NEW</b></td><td>金色 #F5C842</td><td>#1a0a00</td><td>10px/800, p:2×6px, r:4px</td><td>新遊戲/新功能</td></tr>
+          <tr><td><b>HOT</b></td><td>紅色 #dc2626</td><td>#fff</td><td>10px/800, p:2×6px, r:4px</td><td>熱門遊戲</td></tr>
+          <tr><td><b>活動/公告</b></td><td>對應色 20% 透明</td><td>對應色</td><td>10px/700, 含邊框</td><td>新聞分類</td></tr>
+          <tr><td><b>活動狀態</b></td><td>對應色 15% 透明</td><td>對應色</td><td>11px/700, r:20px 圓形</td><td>活動列表狀態</td></tr>
+          <tr><td><b>VIP Badge</b></td><td>金色漸層</td><td>#1a0a00</td><td>11px/700, r:50px</td><td>會員等級顯示</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       13. 頁面規格
+  ══════════════════════════════ -->
+  <section class="section" id="page-home">
+    <h2 class="section-heading">1.0 首頁</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">1</div><b>首頁 — index.html</b><span style="margin-left:auto;"><span class="badge badge-mobile">手機優先</span></span></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>模組</th><th>規格說明</th><th>需要素材</th></tr></thead>
+            <tbody>
+              <tr><td><b>頂部導航</b></td><td>固定 60px，Logo + 登入/會員 按鈕</td><td>品牌 Logo SVG/PNG</td></tr>
+              <tr><td><b>跑馬燈</b></td><td>32px，系統公告+中獎廣播交替，30s 滾動</td><td>無（文字由後台控制）</td></tr>
+              <tr><td><b>廣告 Banner</b></td><td>16:7 比例，4 張輪播，4s 自動切換，支援滑動</td><td><b style="color:#fcd34d;">4 張 Banner 設計稿</b>（建議 750×328px @2x）</td></tr>
+              <tr><td><b>立即玩 + 快速入口</b></td><td>金色全寬按鈕 + 4格快速入口（儲值/活動/排行/教學）</td><td>4 個功能 icon SVG</td></tr>
+              <tr><td><b>排行榜快報</b></td><td>Tab 切換（總贏分/倍率），前3名特殊排版，即時更新標示</td><td>無（假資料/API）</td></tr>
+              <tr><td><b>最新消息</b></td><td>5筆公告，活動/公告 Badge 分類，日期顯示</td><td>無（文字由後台控制）</td></tr>
+              <tr><td><b>頁尾</b></td><td>法律連結 + 版權 + 15+警語 + 防沉迷聲明</td><td>無</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-tutorial">
+    <h2 class="section-heading">2.0 新手教學</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">2</div><b>新手教學 — tutorial.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>Tab</th><th>模組</th><th>需要素材</th></tr></thead>
+            <tbody>
+              <tr><td><b>遊戲介紹</b></td><td>2欄遊戲卡片，含封面（漸層+emoji佔位）、遊戲名稱、RTP、NEW/HOT badge；點擊開啟詳情 Modal 含 iframe 試玩區</td><td><b style="color:#fcd34d;">每款遊戲封面圖</b>（建議 16:9 或 4:3）</td></tr>
+              <tr><td><b>APP 特色</b></td><td>5 個特色說明卡（保留座/社群/排行/推播/安全），下載按鈕</td><td>特色示意插圖（選配）</td></tr>
+              <tr><td><b>iOS 安裝</b></td><td>4步驟圖文教學，企業憑證信任說明，佔位截圖區</td><td><b style="color:#fcd34d;">iOS 安裝截圖（4張）</b></td></tr>
+              <tr><td><b>Android 安裝</b></td><td>Google Play 版 + APK 版，逐步教學，佔位截圖區</td><td><b style="color:#fcd34d;">Android 安裝截圖（3張）</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-deposit">
+    <h2 class="section-heading">3.0 儲值專區</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">3</div><b>儲值專區 — deposit.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>Tab</th><th>模組</th><th>備註</th></tr></thead>
+            <tbody>
+              <tr><td><b>信用卡</b></td><td>6個金額方案卡（含加贈%紅色角標），選中金色邊框高亮，Visa/Mastercard icon</td><td>需 Visa / Mastercard 授權 logo 或自繪</td></tr>
+              <tr><td><b>ATM 轉帳</b></td><td>金額選擇 + 銀行帳號顯示（佔位）+ 截止時間說明</td><td>—</td></tr>
+              <tr><td><b>超商代碼</b></td><td>超商選擇（7-11/全家/萊爾富）+ 金額 + 代碼顯示 + 步驟說明</td><td>需超商品牌 logo（授權或自繪）</td></tr>
+              <tr><td><b>點數卡</b></td><td>MyCard / GASH / FunPay / iWin 子 Tab，卡號+密碼輸入</td><td>需各平台 logo（授權或自繪）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box warning" style="margin-top:12px;">
+          <span>⚠️</span>
+          <div>方案卡右上角「首儲加贈」red badge 為美術重要設計重點，需醒目但不影響金額閱讀。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-events">
+    <h2 class="section-heading">4.0 熱門活動</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">4</div><b>熱門活動 — events.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>模組</th><th>規格</th><th>需要素材</th></tr></thead>
+            <tbody>
+              <tr><td><b>狀態 Tab</b></td><td>進行中（含數量badge）/ 即將開始 / 已結束</td><td>—</td></tr>
+              <tr><td><b>活動卡片</b></td><td>活動封面（漸層佔位）+ 標題 + 日期 + 狀態badge + 「點擊查看詳情」</td><td><b style="color:#fcd34d;">各活動橫幅圖</b>（750×350px 建議）</td></tr>
+              <tr><td><b>活動詳情 Modal</b></td><td>從底部滑出，支援豐富 HTML 內文排版</td><td>—</td></tr>
+              <tr><td><b>獲獎名單</b></td><td>「已結束」Tab 下，排名表格含金銀銅樣式</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-leaderboard">
+    <h2 class="section-heading">5.0 排行榜</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">5</div><b>排行榜 — leaderboard.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>模組</th><th>規格說明</th></tr></thead>
+            <tbody>
+              <tr><td><b>前三名 Podium</b></td><td>2名左側（銀，中等高）、1名中間（金，最高，皇冠icon）、3名右側（銅）；各有圓形頭像（首字母）+ 名字 + 金額</td></tr>
+              <tr><td><b>4–20 名列表</b></td><td>rank-item 樣式：紫色圓圈名次 + 首字頭像 + 名稱 + 遊戲 + 金額/倍率 + VIP等級</td></tr>
+              <tr><td><b>即時更新標示</b></td><td>右上綠色閃爍圓點 + 秒數計時「X 秒前更新」</td></tr>
+              <tr><td><b>Tab</b></td><td>總贏分榜 / 倍率榜 / 活動榜，各有完整資料</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box info" style="margin-top:12px;"><span>🏆</span><div>Podium 台座為此頁面視覺重點，第1名高度應明顯高於 2、3 名，建議美術加入金色粒子或光暈效果點綴。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-member">
+    <h2 class="section-heading">6.0 會員專區</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">6</div><b>會員專區 — member.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>狀態</th><th>模組</th><th>規格</th></tr></thead>
+            <tbody>
+              <tr><td><b>未登入</b></td><td>登入牆</td><td>大頭像佔位圓圈 + 「請先登入」標題 + 金色登入按鈕 + 4格功能預覽卡（模糊/鎖定感）</td></tr>
+              <tr><td rowspan="4"><b>已登入</b></td><td>會員頭部</td><td>頭像（可換）+ 暱稱 + VIP Badge + 餘額 + 升級進度條（紫色）</td></tr>
+              <tr><td>個人資料 Tab</td><td>暱稱修改欄、帳號ID、手機/Email 認證狀態（綠色已驗證/橘色未驗證）、修改密碼入口</td></tr>
+              <tr><td>遊戲紀錄 Tab</td><td>日期篩選（from/to）+ 表格（局號/遊戲/投注/輸贏）+ 分頁</td></tr>
+              <tr><td>VIP Tab</td><td>6張 VIP 等級卡，當前等級高亮，含升級條件+每週紅包+返水+客服說明</td></tr>
+              <tr><td><b>任何狀態</b></td><td>序號兌換</td><td>輸入框 + 驗證碼 + 兌換按鈕 + 兌換紀錄列表</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="page-support">
+    <h2 class="section-heading">7.0 客服中心</h2>
+    <div class="page-card">
+      <div class="page-card-header"><div class="page-num">7</div><b>客服中心 — support.html</b></div>
+      <div class="page-card-body">
+        <div class="doc-card" style="margin-bottom:0;">
+          <table class="doc-table">
+            <thead><tr><th>模組</th><th>規格說明</th></tr></thead>
+            <tbody>
+              <tr><td><b>LINE 客服主卡</b></td><td>綠色漸層大卡，LINE 品牌 logo + 「加入官方帳號」按鈕 + 服務時間說明</td></tr>
+              <tr><td><b>防詐騙提示</b></td><td>金色警示橫條，圖示 + 文字聲明</td></tr>
+              <tr><td><b>FAQ 分類 Tab</b></td><td>4類：帳號問題 / 儲值問題 / 遊戲規則 / 安裝問題</td></tr>
+              <tr><td><b>FAQ 手風琴</b></td><td>每題點擊展開，Q用紫色標籤，A用金色標籤，+ 號旋轉為 × 號</td></tr>
+              <tr><td><b>頁尾</b></td><td>版本號 + 服務條款 / 隱私政策 / 責任賭博連結</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       14. 互動動畫
+  ══════════════════════════════ -->
+  <section class="section" id="interactions">
+    <h2 class="section-heading">互動動畫</h2>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>元素</th><th>觸發</th><th>動畫</th><th>時長</th><th>Easing</th></tr></thead>
+        <tbody>
+          <tr><td>登入 Modal</td><td>點擊開啟</td><td>從底部 Y:100% → 0，opacity 0→1</td><td>300ms</td><td>cubic-bezier(0.34,1.56,0.64,1)</td></tr>
+          <tr><td>H5 大廳 Modal</td><td>點擊開啟</td><td>opacity 0→1</td><td>200ms</td><td>ease-out</td></tr>
+          <tr><td>遊戲詳情 Modal</td><td>點擊卡片</td><td>從底部滑入</td><td>300ms</td><td>cubic-bezier</td></tr>
+          <tr><td>頁面初始</td><td>頁面載入</td><td>fade-in + translateY(8px→0)</td><td>400ms</td><td>ease</td></tr>
+          <tr><td>金色按鈕</td><td>Hover</td><td>translateY(-1px) + scale(1.02) + 陰影加強</td><td>200ms</td><td>ease</td></tr>
+          <tr><td>卡片</td><td>Hover</td><td>translateY(-2px) + 邊框加亮</td><td>200ms</td><td>ease</td></tr>
+          <tr><td>Banner 輪播</td><td>自動/手動</td><td>translateX 滑動</td><td>500ms</td><td>cubic-bezier(0.25,0.46,0.45,0.94)</td></tr>
+          <tr><td>跑馬燈</td><td>持續</td><td>translateX 無限滾動，hover 暫停</td><td>30s/loop</td><td>linear</td></tr>
+          <tr><td>Glow Pulse</td><td>持續</td><td>opacity 0.6↔1</td><td>2.5s/loop</td><td>ease-in-out</td></tr>
+          <tr><td>Float（浮動）</td><td>持續</td><td>translateY 0↔-6px</td><td>3s/loop</td><td>ease-in-out</td></tr>
+          <tr><td>Tab 切換</td><td>點擊</td><td>x-transition（Alpine）fade</td><td>150ms</td><td>ease</td></tr>
+          <tr><td>FAQ 展開</td><td>點擊</td><td>高度展開 + + 號旋轉 45°</td><td>300ms</td><td>ease</td></tr>
+          <tr><td>排行榜計時</td><td>持續</td><td>每秒更新數字文字</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       15. 響應式規格
+  ══════════════════════════════ -->
+  <section class="section" id="responsive">
+    <h2 class="section-heading">響應式規格</h2>
+    <div class="note-box info"><span>📱</span><div>本站以<b>手機版為主要設計基準</b>，桌面版為次要。優先確保 375px 下完美呈現。</div></div>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>裝置</th><th>寬度範圍</th><th>差異</th></tr></thead>
+        <tbody>
+          <tr><td><b>📱 手機（主）</b></td><td>375px – 639px</td><td>基準設計，底部導航顯示，頂部導航高 60px，Banner 滿版，2欄遊戲格</td></tr>
+          <tr><td><b>📱 大手機</b></td><td>390px – 430px</td><td>同手機，稍微更寬敞</td></tr>
+          <tr><td><b>💻 平板以上</b></td><td>640px+</td><td>Modal 改為置中彈出（非底部滑入），頂部導航高 70px，最大寬度限制</td></tr>
+          <tr><td><b>🖥️ 桌面</b></td><td>1024px+</td><td>內容最大寬度，遊戲格可至 3-4 欄，排版更寬敞</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">主要斷點</h3>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>斷點</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><code>640px (sm)</code></td><td>Modal 從底部彈出 → 改為置中彈出；頂部導航高度調整</td></tr>
+          <tr><td><code>768px (md)</code></td><td>部分區塊改為 2 欄 grid</td></tr>
+          <tr><td><code>1024px (lg)</code></td><td>遊戲卡 3-4 欄，內容加 max-width</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       16. 資產需求清單
+  ══════════════════════════════ -->
+  <section class="section" id="assets">
+    <h2 class="section-heading">資產需求清單</h2>
+    <div class="note-box success"><span>✅</span><div>下方清單為美術夥伴完成視覺設計後需提供給前端的素材。建議使用 <b>2x 解析度</b>交付，SVG 優先。</div></div>
+
+    <h3 class="sub-heading">🔴 必要素材</h3>
+    <div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">品牌 Logo</div><div style="font-size:12px;color:var(--doc-muted);">SVG 格式，含文字版（巨亨ONLINE）+ 圖示版（單獨方塊），白色 + 彩色各一</div></div><span class="badge badge-required" style="margin-left:auto;flex-shrink:0;">必要</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">首頁 Banner 廣告（4張）</div><div style="font-size:12px;color:var(--doc-muted);">建議 750 × 328px @2x（即 1500 × 656px），JPG 壓縮 ≤ 200KB/張</div></div><span class="badge badge-required" style="margin-left:auto;flex-shrink:0;">必要</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">遊戲封面圖（每款一張）</div><div style="font-size:12px;color:var(--doc-muted);">建議 16:9 比例，400 × 225px @2x，PNG 或 JPG，需含遊戲名稱文字設計</div></div><span class="badge badge-required" style="margin-left:auto;flex-shrink:0;">必要</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">底部導航 Icon（5個）</div><div style="font-size:12px;color:var(--doc-muted);">首頁 / 活動 / 大廳（播放）/ 排行榜 / 會員。SVG，22×22px，Outline 風格</div></div><span class="badge badge-required" style="margin-left:auto;flex-shrink:0;">必要</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">熱門活動封面（每個活動一張）</div><div style="font-size:12px;color:var(--doc-muted);">750 × 350px @2x，需包含活動標題文字設計</div></div><span class="badge badge-required" style="margin-left:auto;flex-shrink:0;">必要</span></div>
+    </div>
+
+    <h3 class="sub-heading">🟡 建議素材</h3>
+    <div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">iOS 安裝教學截圖（4張）</div><div style="font-size:12px;color:var(--doc-muted);">真實 iPhone 截圖：安裝提示、VPN設定、信任確認、完成桌面</div></div><span class="badge badge-animation" style="margin-left:auto;flex-shrink:0;">建議</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">Android 安裝教學截圖（3張）</div><div style="font-size:12px;color:var(--doc-muted);">Google Play 頁、未知來源設定、安裝確認</div></div><span class="badge badge-animation" style="margin-left:auto;flex-shrink:0;">建議</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">APP 特色示意插圖（5張）</div><div style="font-size:12px;color:var(--doc-muted);">保留座、聊天室、排行榜、推播、安全加密，風格統一，可用 emoji 佔位</div></div><span class="badge badge-animation" style="margin-left:auto;flex-shrink:0;">建議</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">快速入口 Icon（4個）</div><div style="font-size:12px;color:var(--doc-muted);">儲值 / 活動 / 排行榜 / 教學，SVG 彩色 icon 24×24px</div></div><span class="badge badge-animation" style="margin-left:auto;flex-shrink:0;">建議</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">VIP 等級徽章圖示（6個）</div><div style="font-size:12px;color:var(--doc-muted);">VIP 1–6，漸進式視覺設計（銅→銀→金→鑽），SVG 或 PNG</div></div><span class="badge badge-animation" style="margin-left:auto;flex-shrink:0;">建議</span></div>
+    </div>
+
+    <h3 class="sub-heading">🔵 選配素材</h3>
+    <div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">背景星點/粒子紋理</div><div style="font-size:12px;color:var(--doc-muted);">全站背景裝飾用，PNG 或 SVG，可用 CSS 實現</div></div><span class="badge badge-optional" style="margin-left:auto;flex-shrink:0;">選配</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">Favicon / PWA Icon</div><div style="font-size:12px;color:var(--doc-muted);">16×16 / 32×32 / 192×192 / 512×512 px，PNG</div></div><span class="badge badge-optional" style="margin-left:auto;flex-shrink:0;">選配</span></div>
+      <div class="asset-item"><div class="asset-check"></div><div><div style="font-weight:600;color:#fff;">OG Social Image</div><div style="font-size:12px;color:var(--doc-muted);">1200×630px，社群分享縮圖，含 Logo + 品牌文案</div></div><span class="badge badge-optional" style="margin-left:auto;flex-shrink:0;">選配</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════
+       17. 無障礙規範
+  ══════════════════════════════ -->
+  <section class="section" id="accessibility">
+    <h2 class="section-heading">無障礙規範</h2>
+    <div class="doc-card">
+      <table class="doc-table">
+        <thead><tr><th>項目</th><th>規範</th><th>注意事項</th></tr></thead>
+        <tbody>
+          <tr><td><b>色彩對比</b></td><td>文字對背景對比比率 ≥ 4.5:1</td><td>金色文字 #F5C842 在深紫背景上需確認對比足夠</td></tr>
+          <tr><td><b>點擊區域</b></td><td>最小 44×44px</td><td>底部導航 icon 區域需足夠，避免誤觸</td></tr>
+          <tr><td><b>文字最小尺寸</b></td><td>手機版 ≥ 12px</td><td>Badge、caption 類文字需清晰可讀</td></tr>
+          <tr><td><b>Alt 文字</b></td><td>所有圖片需 alt 屬性</td><td>裝飾圖可 alt=""</td></tr>
+          <tr><td><b>ARIA Label</b></td><td>互動元素需明確標籤</td><td>Modal 關閉按鈕、社群登入按鈕需 title 屬性</td></tr>
+          <tr><td><b>Focus 樣式</b></td><td>輸入框 Focus 需可視化</td><td>已設計紫色光暈 focus ring</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box warning" style="margin-top:12px;"><span>⚠️</span><div>合規要求：頁尾必須保留「15+ 分級標示」、「防沉迷警語」，字型小但需清晰，美術設計時請勿省略。</div></div>
+
+    <div style="margin-top:32px; padding:20px; border-radius:12px; background:rgba(124,58,237,0.08); border:1px solid rgba(124,58,237,0.2); text-align:center;">
+      <div style="font-size:13px;color:var(--doc-muted);margin-bottom:8px;">原型預覽連結</div>
+      <a href="https://cooperfu615-desinger.github.io/YOTA_Website/" target="_blank" style="color:#a78bfa;font-size:15px;font-weight:700;text-decoration:none;">https://cooperfu615-desinger.github.io/YOTA_Website/</a>
+      <div style="font-size:12px;color:var(--doc-muted);margin-top:6px;">建議在手機瀏覽器開啟以獲得最佳預覽效果</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // 閱讀進度條
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    const pct = (window.scrollY / total * 100).toFixed(1);
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // 側邊欄 Active 高亮
+  const sections = document.querySelectorAll('section[id]');
+  const sideLinks = document.querySelectorAll('#sidebar a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        sideLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`#sidebar a[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
