@@ -386,8 +386,8 @@
       <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6B21A8,#F5C842);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;">巨</div>
       <span style="font-size:14px;font-weight:800;background:linear-gradient(135deg,#F5C842,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">巨亨ONLINE</span>
     </div>
-    <div style="font-size:11px;color:#64748b;">設計規格文件 v1.0</div>
-    <div style="font-size:10px;color:#475569;margin-top:2px;">2026/04/01</div>
+    <div style="font-size:11px;color:#64748b;">設計規格文件 v1.1</div>
+    <div style="font-size:10px;color:#475569;margin-top:2px;">2026/04/04</div>
   </div>
 
   <div class="nav-section">概覽</div>
@@ -432,13 +432,16 @@
   <div class="doc-hero">
     <div style="font-size:11px;font-weight:700;letter-spacing:0.15em;color:#a78bfa;text-transform:uppercase;margin-bottom:12px;">Design Specification Document</div>
     <h1 class="doc-title">巨亨 ONLINE 官方網站</h1>
-    <div style="font-size:18px;font-weight:600;color:#e2e8f0;margin-bottom:16px;">美術設計規格文件 <span style="color:#64748b;font-size:14px;font-weight:400;">v1.0</span></div>
+    <div style="font-size:18px;font-weight:600;color:#e2e8f0;margin-bottom:16px;">美術設計規格文件 <span style="color:#64748b;font-size:14px;font-weight:400;">v1.1</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px;color:#94a3b8;">
       <div><span style="color:#64748b;">產品</span><br><b style="color:#e2e8f0;">巨亨 ONLINE 遊戲官方網站</b></div>
       <div><span style="color:#64748b;">目標市場</span><br><b style="color:#e2e8f0;">台灣（繁體中文）</b></div>
-      <div><span style="color:#64748b;">主要載體</span><br><b style="color:#e2e8f0;">手機優先（Mobile-First）</b></div>
-      <div><span style="color:#64748b;">版本日期</span><br><b style="color:#e2e8f0;">2026 / 04 / 01</b></div>
-      <div><span style="color:#64748b;">原型連結</span><br><b><a href="https://cooperfu615-desinger.github.io/YOTA_Website/" target="_blank" style="color:#a78bfa;">GitHub Pages 預覽</a></b></div>
+      <div><span style="color:#64748b;">主要載體</span><br><b style="color:#e2e8f0;">手機優先 + 桌面自適應</b></div>
+      <div><span style="color:#64748b;">版本日期</span><br><b style="color:#e2e8f0;">2026 / 04 / 04</b></div>
+      <div><span style="color:#64748b;">原型連結（Nuxt）</span><br><b><a href="https://cooperfu615-desinger.github.io/Yota_Website_Nuxt/" target="_blank" style="color:#a78bfa;">GitHub Pages 預覽</a></b></div>
+    </div>
+    <div style="margin-top:16px;padding:8px 14px;background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.25);border-radius:8px;font-size:12px;color:#4ade80;display:inline-block;">
+      ✦ v1.1 更新：新增桌面版（≥1024px）全站響應式規格與桌面專屬素材分工
     </div>
   </div>
 
@@ -1159,29 +1162,99 @@
   ══════════════════════════════ -->
   <section class="section" id="responsive">
     <h2 class="section-heading">響應式規格</h2>
-    <div class="note-box info"><span>📱</span><div>本站以<b>手機版為主要設計基準</b>，桌面版為次要。優先確保 375px 下完美呈現。</div></div>
+    <div class="note-box info"><span>📱</span><div>本站以<b>手機版（375px）為主要設計基準</b>，桌面版（≥1024px）為方案B自適應擴展。<b>唯一關鍵斷點為 1024px（lg）</b>，切換點清晰、無中間過渡態需設計。</div></div>
+
+    <h3 class="sub-heading">裝置規格對照</h3>
     <div class="doc-card">
       <table class="doc-table">
-        <thead><tr><th>裝置</th><th>寬度範圍</th><th>差異</th></tr></thead>
+        <thead><tr><th>裝置</th><th>寬度</th><th>導覽列</th><th>容器</th><th>版面</th></tr></thead>
         <tbody>
-          <tr><td><b>📱 手機（主）</b></td><td>375px – 639px</td><td>基準設計，底部導航顯示，頂部導航高 60px，Banner 滿版，2欄遊戲格</td></tr>
-          <tr><td><b>📱 大手機</b></td><td>390px – 430px</td><td>同手機，稍微更寬敞</td></tr>
-          <tr><td><b>💻 平板以上</b></td><td>640px+</td><td>Modal 改為置中彈出（非底部滑入），頂部導航高 70px，最大寬度限制</td></tr>
-          <tr><td><b>🖥️ 桌面</b></td><td>1024px+</td><td>內容最大寬度，遊戲格可至 3-4 欄，排版更寬敞</td></tr>
+          <tr><td><b>📱 手機（主設計）</b></td><td>375px – 1023px</td><td>頂部 Logo＋登入按鈕（高60px）＋<b>底部5分頁導航</b></td><td>全寬，px-4 邊距</td><td>單欄，垂直堆疊</td></tr>
+          <tr><td><b>🖥️ 桌面（自適應）</b></td><td>≥1024px</td><td>頂部水平導覽（高72px），含6個頁面連結，<b>底部導航隱藏</b></td><td>max-width: 1200px，置中，px-6 邊距</td><td>多欄 Grid（依頁面不同）</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 class="sub-heading">主要斷點</h3>
+    <h3 class="sub-heading">斷點行為（lg = 1024px）</h3>
     <div class="doc-card">
       <table class="doc-table">
-        <thead><tr><th>斷點</th><th>說明</th></tr></thead>
+        <thead><tr><th>元素</th><th>手機版（&lt;1024px）</th><th>桌面版（≥1024px）</th></tr></thead>
         <tbody>
-          <tr><td><code>640px (sm)</code></td><td>Modal 從底部彈出 → 改為置中彈出；頂部導航高度調整</td></tr>
-          <tr><td><code>768px (md)</code></td><td>部分區塊改為 2 欄 grid</td></tr>
-          <tr><td><code>1024px (lg)</code></td><td>遊戲卡 3-4 欄，內容加 max-width</td></tr>
+          <tr><td><b>頂部導覽列</b></td><td>Logo ＋ 登入按鈕，無頁面連結</td><td>Logo ＋ 6個頁面連結（active 金色高亮）＋ 登入按鈕</td></tr>
+          <tr><td><b>底部導航列</b></td><td>顯示（5分頁 Tab）</td><td><b>隱藏</b>（<code>lg:hidden</code>）</td></tr>
+          <tr><td><b>main-content padding</b></td><td>padding-bottom: 80px（底部導航空間）</td><td>padding-bottom: 48px</td></tr>
+          <tr><td><b>內容容器</b></td><td>全寬</td><td>max-width: 1200px，margin: 0 auto</td></tr>
+          <tr><td><b>Modal 彈出方向</b></td><td>從底部滑入</td><td>置中彈出</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <h3 class="sub-heading">各頁面桌面版佈局規格</h3>
+    <div class="doc-card" style="padding:0;overflow:hidden;">
+      <table class="doc-table" style="margin:0;">
+        <thead><tr><th style="width:14%;">頁面</th><th style="width:26%;">桌面版 Grid 結構</th><th>左欄內容</th><th>右欄內容</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1.0 首頁</b></td>
+            <td><code>grid-cols-[1fr_340px]</code></td>
+            <td>Banner輪播、立即玩按鈕、快速入口×4、最新消息</td>
+            <td><b>排行榜快報</b>（含Tab切換）、<b>熱門活動預告</b>（2張卡片）、<b>LINE客服卡</b></td>
+          </tr>
+          <tr>
+            <td><b>2.0 教學</b></td>
+            <td>遊戲介紹：<code>grid-cols-3</code><br>特色：<code>grid-cols-2</code><br>安裝：<code>grid-cols-2</code></td>
+            <td colspan="2">Tab 內容各自切換為多欄（無側欄）</td>
+          </tr>
+          <tr>
+            <td><b>3.0 儲值</b></td>
+            <td><code>grid-cols-[1fr_360px]</code><br>方案區：<code>grid-cols-3</code></td>
+            <td>付款方式Tab、3欄方案卡片、付款資訊、確認按鈕</td>
+            <td><b>儲值說明欄</b>（3步驟＋到帳時間）、<b>客服快捷</b></td>
+          </tr>
+          <tr>
+            <td><b>4.0 活動</b></td>
+            <td><code>grid-cols-2</code>（活動卡片）</td>
+            <td colspan="2">2欄並排活動卡片，獲獎名單跨全寬（<code>col-span-2</code>）</td>
+          </tr>
+          <tr>
+            <td><b>5.0 排行榜</b></td>
+            <td>置中佈局<br>頒獎台：<code>max-w-lg mx-auto</code><br>名單：<code>max-w-2xl mx-auto</code></td>
+            <td colspan="2">單欄置中，頒獎台與排名表限制最大寬度，避免過度拉伸</td>
+          </tr>
+          <tr>
+            <td><b>6.0 會員</b></td>
+            <td><code>grid-cols-[280px_1fr]</code></td>
+            <td>會員資訊卡（VIP進度、頭像、儲值/提款按鈕）</td>
+            <td>Tab選單＋Tab內容（個人資料/遊戲紀錄/VIP等級/兌換碼）</td>
+          </tr>
+          <tr>
+            <td><b>7.0 客服</b></td>
+            <td><code>grid-cols-[1fr_360px]</code></td>
+            <td>防詐騙警示、FAQ分類Tab、FAQ手風琴列表</td>
+            <td><b>LINE客服卡</b>（大尺寸）、<b>服務時間說明</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-heading">美術設計注意事項（桌面版）</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">
+      <div class="doc-card">
+        <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;">🖥️ 頂部導覽列</div>
+        <div style="font-size:13px;color:var(--doc-muted);">桌面版導覽列含6個文字連結，Active狀態為金色文字＋半透明紫色背景。設計需保持導覽列高度一致（72px）。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;">📐 最大寬度容器</div>
+        <div style="font-size:13px;color:var(--doc-muted);">所有頁面內容限制在 1200px 內置中。美術設計 Mockup 時請以 1280px 畫布為準，左右各留 40px 參考邊距。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;">📦 右側欄（340–360px）</div>
+        <div style="font-size:13px;color:var(--doc-muted);">首頁、儲值、客服的桌面右側欄寬340–360px，為獨立模組堆疊。模組間距 16px，各模組圓角12px。</div>
+      </div>
+      <div class="doc-card">
+        <div style="font-weight:700;color:#a78bfa;margin-bottom:6px;">🃏 Banner 桌面尺寸</div>
+        <div style="font-size:13px;color:var(--doc-muted);">桌面版 Banner 寬度為主欄寬（約 860px），高度仍依照輪播比例自動縮放。美術出圖建議同時提供 1720×752px @2x 版本。</div>
+      </div>
     </div>
   </section>
 
@@ -1254,6 +1327,8 @@
           <tr><td><b>卡片元件（.card-purple）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>半透明紫色背景 + 邊框</td><td>全程式碼</td></tr>
           <tr><td><b>Modal 彈窗</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>半透明深色遮罩 + 內容框</td><td>全程式碼，Alpine.js 控制開關</td></tr>
           <tr><td><b>Favicon / PWA Icon</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>PNG：16/32/192/512px 各一</td><td>從 Logo 衍生，方形構圖</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面版頂部水平導覽連結</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>純文字連結，active 態金色＋半透明紫色背景</td><td>僅桌面版（≥1024px）顯示；無需圖檔；hover/active 效果 CSS 實作</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面版 OG Banner 圖</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>1720×752px @2x，JPG ≤300KB</td><td>桌面版 Banner 寬度較大，建議另行提供大尺寸版；與手機版（1500×656）共用同圖亦可，但需確認視覺重心不被裁切</td></tr>
         </tbody>
       </table>
     </div>
@@ -1272,6 +1347,8 @@
           <tr><td><b>最新消息列表</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>純文字清單</td><td>內容後端填入，不需圖檔</td></tr>
           <tr><td><b>登入 Modal（6種方式）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>Modal 框架程式碼；社群登入 Logo 需品牌素材</td><td>LINE / Facebook / Google / Apple 官方 Logo 需使用品牌規範版本（非自行設計）</td></tr>
           <tr><td><b>H5 大廳 Modal（iframe）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>全螢幕 iframe，1280×720 橫式</td><td>框架程式碼完成；遊戲內容由遊戲廠商 H5 URL 提供</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：熱門活動預告卡（2張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>卡片框架程式碼；活動封面漸層由美術確認色票</td><td>僅桌面版側欄顯示；框架已完成；卡片背景漸層若需換為圖片，則由美術提供 340×120px JPG</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：LINE 客服卡</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>LINE 綠色漸層卡片（#06C755→#00A041）</td><td>LINE Logo 使用廠商 SVG；整體框架程式碼完成，不需額外圖檔</td></tr>
         </tbody>
       </table>
     </div>
@@ -1304,6 +1381,8 @@
           <tr><td><b>儲值方案卡片（6張）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS 卡片，數字 + 標籤</td><td>金額/點數/加贈由後台設定，不需圖檔；選取態金色邊框程式碼做</td></tr>
           <tr><td><b>「最超值」推薦標籤</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>CSS badge，金色</td><td>不需圖檔</td></tr>
           <tr><td><b>超商繳費條碼</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>後端 API 回傳，JS 渲染 Barcode</td><td>由金流串接後產生，不需美術素材</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：儲值說明欄</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>3步驟說明＋到帳時間對照表</td><td>純文字程式碼，不需圖檔</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：客服快捷卡</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>LINE 綠色卡片，同首頁右欄設計語言</td><td>不需額外圖檔</td></tr>
         </tbody>
       </table>
     </div>
@@ -1364,27 +1443,29 @@
           <tr><td><b>FAQ 手風琴</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>Alpine.js toggle，CSS transition</td><td>完全程式碼，不需圖檔</td></tr>
           <tr><td><b>防詐騙警示 Banner</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fcd34d;font-size:11px;font-weight:700;">🔄 混合</span></td><td>CSS 警示色框架；可選配警示圖示 SVG</td><td>純文字版程式碼完成；若需加強視覺，可請美術出警告 Icon</td></tr>
           <tr><td><b>分類 Icon（帳號/儲值/遊戲/安裝）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#c4b5fd;font-size:11px;font-weight:700;">🎨 美術出圖</span></td><td>SVG，20×20px，統一線條風格</td><td>現用 Emoji 佔位，美術出圖後置換</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：LINE 客服卡（大尺寸）</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>與首頁右欄設計一致，含 QR Code 佔位</td><td>LINE QR Code 圖片需行銷/客服提供（📸 截圖）；框架程式碼完成</td></tr>
+          <tr style="background:rgba(124,58,237,0.04);"><td><b>🖥️ 桌面右欄：服務時間說明</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:12px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);color:#6ee7b7;font-size:11px;font-weight:700;">💻 程式碼</span></td><td>純文字對照表（服務時段/到帳時間/提款審核）</td><td>不需圖檔</td></tr>
         </tbody>
       </table>
     </div>
 
     <!-- ─── 工作量整理 ─── -->
-    <h3 class="sub-heading" style="margin-top:32px;">美術工作量摘要</h3>
+    <h3 class="sub-heading" style="margin-top:32px;">美術工作量摘要（v1.1 含桌面版）</h3>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:8px;">
       <div style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.25);border-radius:12px;padding:16px 20px;">
-        <div style="font-size:28px;font-weight:900;color:#c4b5fd;">23</div>
+        <div style="font-size:28px;font-weight:900;color:#c4b5fd;">24</div>
         <div style="font-size:13px;color:#a78bfa;margin-top:4px;">🎨 美術出圖項目</div>
-        <div style="font-size:11px;color:#64748b;margin-top:4px;">需設計師製作圖檔</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">需設計師製作圖檔（+1 桌面版 Banner 大圖）</div>
       </div>
       <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:16px 20px;">
-        <div style="font-size:28px;font-weight:900;color:#6ee7b7;">20</div>
+        <div style="font-size:28px;font-weight:900;color:#6ee7b7;">27</div>
         <div style="font-size:13px;color:#34d399;margin-top:4px;">💻 程式碼實作項目</div>
-        <div style="font-size:11px;color:#64748b;margin-top:4px;">前端工程師負責，無需圖檔</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">前端工程師負責（+7 桌面版新增模組）</div>
       </div>
       <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:16px 20px;">
-        <div style="font-size:28px;font-weight:900;color:#fcd34d;">7</div>
+        <div style="font-size:28px;font-weight:900;color:#fcd34d;">8</div>
         <div style="font-size:13px;color:#fbbf24;margin-top:4px;">🔄 混合項目</div>
-        <div style="font-size:11px;color:#64748b;margin-top:4px;">骨架已完成，視覺層需美術確認</div>
+        <div style="font-size:11px;color:#64748b;margin-top:4px;">骨架已完成，視覺層需美術確認（+1 桌面側欄活動卡）</div>
       </div>
       <div style="background:rgba(96,165,250,0.06);border:1px solid rgba(96,165,250,0.2);border-radius:12px;padding:16px 20px;">
         <div style="font-size:28px;font-weight:900;color:#93c5fd;">6</div>
@@ -1392,7 +1473,7 @@
         <div style="font-size:11px;color:#64748b;margin-top:4px;">非美術任務，另行取得</div>
       </div>
     </div>
-    <div class="note-box warning" style="margin-top:16px;"><span>⚡</span><div>最高優先順序（阻擋上線）：<b>Logo</b>、<b>Banner 輪播圖×4</b>、<b>底部導航 Icon×5</b>、<b>遊戲封面圖</b>。其他項目可使用 Emoji/色塊佔位先行上線，後續替換。</div></div>
+    <div class="note-box warning" style="margin-top:16px;"><span>⚡</span><div>最高優先順序（阻擋上線）：<b>Logo</b>、<b>Banner 輪播圖×4</b>、<b>底部導航 Icon×5</b>、<b>遊戲封面圖</b>。桌面版新增項目均為程式碼或混合，<b>不阻擋手機版上線</b>，可同步進行。</div></div>
 
   </section>
 
@@ -1417,9 +1498,9 @@
     <div class="note-box warning" style="margin-top:12px;"><span>⚠️</span><div>合規要求：頁尾必須保留「15+ 分級標示」、「防沉迷警語」，字型小但需清晰，美術設計時請勿省略。</div></div>
 
     <div style="margin-top:32px; padding:20px; border-radius:12px; background:rgba(124,58,237,0.08); border:1px solid rgba(124,58,237,0.2); text-align:center;">
-      <div style="font-size:13px;color:var(--doc-muted);margin-bottom:8px;">原型預覽連結</div>
-      <a href="https://cooperfu615-desinger.github.io/YOTA_Website/" target="_blank" style="color:#a78bfa;font-size:15px;font-weight:700;text-decoration:none;">https://cooperfu615-desinger.github.io/YOTA_Website/</a>
-      <div style="font-size:12px;color:var(--doc-muted);margin-top:6px;">建議在手機瀏覽器開啟以獲得最佳預覽效果</div>
+      <div style="font-size:13px;color:var(--doc-muted);margin-bottom:8px;">原型預覽連結（Nuxt.js 版）</div>
+      <a href="https://cooperfu615-desinger.github.io/Yota_Website_Nuxt/" target="_blank" style="color:#a78bfa;font-size:15px;font-weight:700;text-decoration:none;">https://cooperfu615-desinger.github.io/Yota_Website_Nuxt/</a>
+      <div style="font-size:12px;color:var(--doc-muted);margin-top:6px;">手機瀏覽器：單欄手機版佈局｜桌面瀏覽器（≥1024px）：雙欄桌面版佈局</div>
     </div>
   </section>
 
